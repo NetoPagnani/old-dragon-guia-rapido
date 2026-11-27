@@ -1,4 +1,4 @@
-# 🛡️ Guia Rápido do Jogador — Old Dragon 2
+# [🛡️ Guia Rápido do Jogador — Old Dragon 2](https://old-dragon-guia-rapido.netopagnani-e15.workers.dev/)
 
 Uma aplicação web estática, rápida e responsiva desenvolvida para auxiliar jogadores na mesa de RPG **Old Dragon 2ª Edição**[cite: 1, 2, 3]. Projetado para funcionar lado a lado com dados físicos, o guia reúne regras essenciais de combate e exploração, resumo de classes, grimório pesquisável, tabelas de equipamentos e uma ficha interativa com salvamento automático[cite: 1, 3].
 
