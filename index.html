@@ -1,971 +1,1801 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guia Rápido do Jogador — Old Dragon 2</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <!-- ========================================================================
-       CABEÇALHO E FAIXA FIXA DE SIGLAS DO JOGADOR
-       ======================================================================== -->
-  <header>
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🛡️</div>
-        <div>
-          <h1>Guia Rápido do Jogador — Old Dragon 2</h1>
-          <p>Manual de Mesa, Regras, Magias &amp; Ficha Rápida (Dados Físicos na Mesa)</p>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <div class="search-wrapper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Guia Completo &amp; Ficha Interativa — Old Dragon 2 (LB1 + LB2)
+    </title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="header-content">
+        <h1>🐉 Old Dragon 2 — Guia Completo &amp; Ficha Interativa</h1>
+        <p class="subtitle">
+          Regras Básicas (LB1) + Regras Expandidas (LB2) + Planilha/Ficha de
+          Personagem
+        </p>
+        <div class="search-box">
           <input
             type="text"
-            id="globalSearchInput"
-            placeholder="Buscar regra, classe, magia, arma ou sigla (CA, JP, BAC)..."
-            aria-label="Buscar no guia do jogador"
+            id="searchInput"
+            placeholder="Buscar raça, classe, magia, arma, XP, talento, combate, masmorra..."
           />
-          <button type="button" id="clearGlobalSearchBtn" class="clear-search-btn" title="Limpar busca">✕</button>
         </div>
-
-        <button type="button" id="openLegendModalBtn" class="btn btn-crimson">
-          📖 Legenda Rápida de Siglas
+      </div>
+      <nav class="tabs" id="tabNav">
+        <button type="button" class="tab-btn active" data-tab="racas">
+          1. Raças (8)
         </button>
-      </div>
-    </div>
+        <button type="button" class="tab-btn" data-tab="classes">
+          2. Classes &amp; Especializações
+        </button>
+        <button type="button" class="tab-btn" data-tab="progressao">
+          3. Progressão &amp; XP
+        </button>
+        <button type="button" class="tab-btn" data-tab="equipamentos">
+          4. Armas, Armaduras &amp; Pólvora
+        </button>
+        <button type="button" class="tab-btn" data-tab="combate">
+          5. Combate &amp; Ações
+        </button>
+        <button type="button" class="tab-btn" data-tab="exploracao">
+          6. Masmorra, Ladrão &amp; Domínios
+        </button>
+        <button type="button" class="tab-btn" data-tab="magias">
+          7. Clérigo &amp; Grimório
+        </button>
+        <button type="button" class="tab-btn " data-tab="ficha">
+          📜 Ficha / Planilha
+        </button>
+      </nav>
+    </header>
 
-    <!-- Faixa Fixa Sempre Visível com Todas as Siglas Essenciais do Jogador -->
-    <div class="legend-ribbon">
-      <div class="legend-ribbon-inner">
-        <span><strong>CA</strong> = Classe de Armadura</span>
-        <span>•</span>
-        <span><strong>PV</strong> = Pontos de Vida</span>
-        <span>•</span>
-        <span><strong>MV</strong> = Movimento</span>
-        <span>•</span>
-        <span><strong>JP</strong> = Jogada de Proteção (<strong>JPD</strong> Destreza / <strong>JPC</strong> Constituição / <strong>JPS</strong> Sabedoria)</span>
-        <span>•</span>
-        <span><strong>BA</strong> = Bônus de Ataque (<strong>BAC</strong> Corpo a Corpo / <strong>BAD</strong> Distância)</span>
-        <span>•</span>
-        <span><strong>FOR/DES/CON/INT/SAB/CAR</strong> = Atributos</span>
-        <span>•</span>
-        <span><strong>PO/PP/PC</strong> = Ouro/Prata/Cobre</span>
-      </div>
-    </div>
-  </header>
+    <main class="container">
+      <!-- ABA 0: FICHA / PLANILHA INTERATIVA -->
+      <section id="ficha" class="tab-content">
+        <div class="sheet-toolbar">
+          <h2>📜 Planilha / Ficha de Personagem (Old Dragon 2)</h2>
+          <div class="sheet-actions">
+            <button type="button" id="btnSaveSheet" class="action-btn save">
+              💾 Salvar Ficha
+            </button>
+            <button type="button" id="btnExportJson" class="action-btn export">
+              ⬇️ Exportar JSON
+            </button>
+            <button type="button" id="btnImportJson" class="action-btn import">
+              ⬆️ Importar JSON
+            </button>
+            <input
+              type="file"
+              id="importFileInput"
+              accept=".json"
+              style="display: none"
+            />
+            <button type="button" id="btnPrintSheet" class="action-btn print">
+              🖨️ Imprimir / PDF
+            </button>
+            <button type="button" id="btnResetSheet" class="action-btn danger">
+              🗑️ Limpar
+            </button>
+          </div>
+        </div>
+        <p class="section-note" id="saveStatus">
+          Os modificadores de atributos, Jogadas de Proteção (JPD, JPC, JPS), CA
+          e Ataques são calculados automaticamente.
+        </p>
 
-  <!-- ========================================================================
-       CONTEÚDO PRINCIPAL
-       ======================================================================== -->
-  <main class="main-container">
-
-    <!-- Navegação das 5 Abas -->
-    <nav class="tabs-bar" aria-label="Abas do Guia do Jogador">
-      <button type="button" class="tab-btn active" data-tab="turno">⚔️ Meu Turno &amp; Regras</button>
-      <button type="button" class="tab-btn" data-tab="classes">🛡️ Classes &amp; Especializações</button>
-      <button type="button" class="tab-btn" data-tab="grimorio">✨ Grimório (Arcanas &amp; Clérigo)</button>
-      <button type="button" class="tab-btn" data-tab="itens">🗡️ Armas, Armaduras &amp; Itens</button>
-      <button type="button" class="tab-btn" data-tab="ficha">📜 Minha Ficha Rápida</button>
-    </nav>
-
-    <!-- Banner de Busca Ativa -->
-    <div id="searchBanner" class="search-banner">
-      <span>Exibindo resultados em todas as abas para: <strong id="searchTermLabel" class="text-amber"></strong></span>
-      <button type="button" id="bannerClearSearchBtn" class="btn btn-sm">Limpar Filtro</button>
-    </div>
-
-    <!-- ======================================================================
-         ABA 1: MEU TURNO & REGRAS (OS 4 PILARES + COMBATE + EXPLORAÇÃO OSR)
-         ====================================================================== -->
-    <div id="panel-turno" class="tab-panel active">
-
-      <!-- 1. Os 4 Pilares dos Dados Físicos na Mesa -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">🎲 Os 4 Pilares dos Dados Físicos na Mesa</h2>
-          <span class="class-badge">Regra de Ouro: Ataque rola ALTO • Testes e JP rolam BAIXO</span>
+        <!-- CABEÇALHO DO PERSONAGEM -->
+        <div class="sheet-grid-header">
+          <div class="field-group">
+            <label for="charName">Nome do Personagem</label>
+            <input
+              type="text"
+              id="charName"
+              data-save="charName"
+              placeholder="Ex: Thorne Escudo-de-Carvalho"
+            />
+          </div>
+          <div class="field-group">
+            <label for="playerName">Jogador</label>
+            <input
+              type="text"
+              id="playerName"
+              data-save="playerName"
+              placeholder="Seu nome"
+            />
+          </div>
+          <div class="field-group">
+            <label for="charRace">Raça</label>
+            <select id="charRace" data-save="charRace">
+              <option value="Humano">Humano (+10% XP, +1 JP)</option>
+              <option value="Anão">Anão (Mov 6m, Infra 18m, +1 JPC)</option>
+              <option value="Elfo">Elfo (Mov 9m, Infra 18m, +1 JPD)</option>
+              <option value="Halfling">
+                Halfling (Mov 6m, +1 JPS, +1 CA vs Grandes)
+              </option>
+              <option value="Gnomo">
+                Gnomo (LB2 - Mov 6m, Infra 18m, +1 JPC/+1 JPS)
+              </option>
+              <option value="Meio-Elfo">
+                Meio-Elfo (LB2 - +5% XP, Infra 9m)
+              </option>
+              <option value="Meio-Orc">
+                Meio-Orc (LB2 - Infra 18m, +1 JPC)
+              </option>
+              <option value="Goblin">Goblin (LB2 - Infra 18m, +1 JPD)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="charClass">Classe / Especialização</label>
+            <select id="charClass" data-save="charClass">
+              <option value="Guerreiro">Guerreiro (LB1)</option>
+              <option value="Bárbaro">Guerreiro: Bárbaro (LB2)</option>
+              <option value="Paladino">Guerreiro: Paladino (LB2)</option>
+              <option value="Arqueiro">Guerreiro: Arqueiro (LB2)</option>
+              <option value="Cavaleiro">
+                Guerreiro: Cavaleiro / Gladiador (LB2)
+              </option>
+              <option value="Clérigo">Clérigo (LB1)</option>
+              <option value="Druida">Clérigo: Druida (LB2)</option>
+              <option value="Acadêmico">Clérigo: Acadêmico (LB2)</option>
+              <option value="Proscrito">Clérigo: Proscrito (LB2)</option>
+              <option value="Ladrão">Ladrão (LB1)</option>
+              <option value="Assassino">Ladrão: Assassino (LB2)</option>
+              <option value="Bardo">Ladrão: Bardo (LB2)</option>
+              <option value="Ranger">Ladrão: Ranger (LB2)</option>
+              <option value="Mago">Mago (LB1)</option>
+              <option value="Ilusionista">Mago: Ilusionista (LB2)</option>
+              <option value="Necromante">Mago: Necromante (LB2)</option>
+              <option value="Adivinho">Mago: Adivinho (LB2)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="charLevel">Nível</label>
+            <input
+              type="number"
+              id="charLevel"
+              data-save="charLevel"
+              value="1"
+              min="1"
+              max="20"
+            />
+          </div>
+          <div class="field-group">
+            <label for="charAlign">Alinhamento</label>
+            <select id="charAlign" data-save="charAlign">
+              <option value="Ordem">Ordem</option>
+              <option value="Neutro">Neutro</option>
+              <option value="Caos">Caos</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="charXp">XP Atual</label>
+            <input
+              type="number"
+              id="charXp"
+              data-save="charXp"
+              value="0"
+              min="0"
+            />
+          </div>
+          <div class="field-group">
+            <label for="charNextXp">XP Próx. Nível</label>
+            <input
+              type="number"
+              id="charNextXp"
+              data-save="charNextXp"
+              value="2000"
+              min="0"
+            />
+          </div>
         </div>
 
-        <div class="grid-2">
-          <!-- QUANDO TIRAR ALTO -->
-          <div class="info-box box-high">
-            <h4 class="text-emerald">⬆️ Quando você quer tirar ALTO (Quanto maior, melhor)</h4>
-            <ol>
-              <li>
-                <strong>Jogada de Ataque (1d20 + <span class="sigla" data-tip="BA = Bônus de Ataque (BAC para corpo a corpo ou BAD para distância)">BA</span> &ge; <span class="sigla" data-tip="CA = Classe de Armadura do alvo">CA</span>):</strong><br />
-                Role seu <strong>d20</strong> físico e some seu <span class="sigla" data-tip="BAC = Bônus de Ataque Corpo a Corpo (BA + Mod. FOR)">BAC</span> (espadas/machados) ou <span class="sigla" data-tip="BAD = Bônus de Ataque à Distância (BA + Mod. DES)">BAD</span> (arcos/bestas). Se o total for <strong>igual ou maior</strong> que a <span class="sigla" data-tip="CA = Classe de Armadura">CA</span> do inimigo, você acerta!
-              </li>
-              <li>
-                <strong>Dano da Arma:</strong><br />
-                Ao acertar, role o dado da sua arma. Se foi corpo a corpo, some seu modificador de <span class="sigla" data-tip="FOR = Força">FOR</span>. Se foi à distância, <strong>não</strong> soma <span class="sigla" data-tip="DES = Destreza">DES</span> no dano (exceto habilidades especiais).
-              </li>
-            </ol>
+        <!-- ATRIBUTOS E STATUS DE COMBATE -->
+        <div class="sheet-main-columns">
+          <!-- COLUNA 1: ATRIBUTOS -->
+          <div class="sheet-box">
+            <h3>Atributos &amp; Modificadores</h3>
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>Atributo</th>
+                  <th>Valor</th>
+                  <th>Mod.</th>
+                  <th>Teste (1d20 ≤)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>FOR</strong> (Força)</td>
+                  <td>
+                    <input
+                      type="number"
+                      id="attrFor"
+                      data-save="attrFor"
+                      class="num-sm attr-input"
+                      value="10"
+                      min="3"
+                      max="25"
+                    />
+                  </td>
+                  <td id="modFor" class="calc-cell">0</td>
+                  <td id="testFor" class="calc-cell">10</td>
+                </tr>
+                <tr>
+                  <td><strong>DES</strong> (Destreza)</td>
+                  <td>
+                    <input
+                      type="number"
+                      id="attrDes"
+                      data-save="attrDes"
+                      class="num-sm attr-input"
+                      value="10"
+                      min="3"
+                      max="25"
+                    />
+                  </td>
+                  <td id="modDes" class="calc-cell">0</td>
+                  <td id="testDes" class="calc-cell">10</td>
+                </tr>
+                <tr>
+                  <td><strong>CON</strong> (Constituição)</td>
+                  <td>
+                    <input
+                      type="number"
+                      id="attrCon"
+                      data-save="attrCon"
+                      class="num-sm attr-input"
+                      value="10"
+                      min="3"
+                      max="25"
+                    />
+                  </td>
+                  <td id="modCon" class="calc-cell">0</td>
+                  <td id="testCon" class="calc-cell">10</td>
+                </tr>
+                <tr>
+                  <td><strong>INT</strong> (Inteligência)</td>
+                  <td>
+                    <input
+                      type="number"
+                      id="attrInt"
+                      data-save="attrInt"
+                      class="num-sm attr-input"
+                      value="10"
+                      min="3"
+                      max="25"
+                    />
+                  </td>
+                  <td id="modInt" class="calc-cell">0</td>
+                  <td id="testInt" class="calc-cell">10</td>
+                </tr>
+                <tr>
+                  <td><strong>SAB</strong> (Sabedoria)</td>
+                  <td>
+                    <input
+                      type="number"
+                      id="attrSab"
+                      data-save="attrSab"
+                      class="num-sm attr-input"
+                      value="10"
+                      min="3"
+                      max="25"
+                    />
+                  </td>
+                  <td id="modSab" class="calc-cell">0</td>
+                  <td id="testSab" class="calc-cell">10</td>
+                </tr>
+                <tr>
+                  <td><strong>CAR</strong> (Carisma)</td>
+                  <td>
+                    <input
+                      type="number"
+                      id="attrCar"
+                      data-save="attrCar"
+                      class="num-sm attr-input"
+                      value="10"
+                      min="3"
+                      max="25"
+                    />
+                  </td>
+                  <td id="modCar" class="calc-cell">0</td>
+                  <td id="testCar" class="calc-cell">10</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <!-- QUANDO TIRAR BAIXO -->
-          <div class="info-box box-low">
-            <h4 class="text-sky">⬇️ Quando você quer tirar BAIXO (Igual ou menor que o valor na ficha)</h4>
-            <ol>
-              <li>
-                <strong>Iniciativa (1d20 &le; <span class="sigla" data-tip="DES = Destreza">DES</span> ou <span class="sigla" data-tip="SAB = Sabedoria">SAB</span>):</strong><br />
-                No início do combate, role <strong>1d20</strong>. Se tirar <strong>igual ou menor</strong> que a sua <span class="sigla" data-tip="DES = Destreza">DES</span> ou <span class="sigla" data-tip="SAB = Sabedoria">SAB</span> (use o maior dos dois), você age <strong>antes</strong> dos inimigos! Se tirar acima, age <strong>depois</strong>.
-              </li>
-              <li>
-                <strong>Testes de Atributo (1d20 &le; Atributo):</strong><br />
-                Para escalar, forçar portas ou convencer alguém, role <strong>1d20</strong> tentando tirar <strong>igual ou menor</strong> que o atributo pedido.<br />
-                • <em>Teste Fácil:</em> role <strong>2d20</strong> e fique com o <strong>MENOR</strong>.<br />
-                • <em>Teste Difícil:</em> role <strong>2d20</strong> e fique com o <strong>MAIOR</strong>.
-              </li>
-              <li>
-                <strong>Jogadas de Proteção — <span class="sigla" data-tip="JP = Jogada de Proteção">JP</span> (1d20 &le; <span class="sigla" data-tip="JP = Jogada de Proteção">JP</span>):</strong><br />
-                Sua defesa contra perigos (role 1d20 &le; valor na ficha):<br />
-                • <span class="sigla" data-tip="JPD = Jogada de Proteção de Destreza">JPD</span>: esquivar de explosões, fogo e armadilhas.<br />
-                • <span class="sigla" data-tip="JPC = Jogada de Proteção de Constituição">JPC</span>: resistir a venenos, doenças e não morrer com 0 <span class="sigla" data-tip="PV = Pontos de Vida">PV</span>.<br />
-                • <span class="sigla" data-tip="JPS = Jogada de Proteção de Sabedoria">JPS</span>: resistir a ilusões, medo e controle mental.
-              </li>
-            </ol>
+          <!-- COLUNA 2: DEFESA, PV, JP E ATAQUES -->
+          <div class="sheet-box">
+            <h3>Combate, PV &amp; Jogadas de Proteção</h3>
+            <div class="combat-stats-row">
+              <div class="stat-pill">
+                <label for="hpCurrent">PV Atual</label>
+                <input
+                  type="number"
+                  id="hpCurrent"
+                  data-save="hpCurrent"
+                  value="10"
+                />
+              </div>
+              <div class="stat-pill">
+                <label for="hpMax">PV Máximo</label>
+                <input type="number" id="hpMax" data-save="hpMax" value="10" />
+              </div>
+              <div class="stat-pill">
+                <label for="moveRate">Movimento</label>
+                <input
+                  type="text"
+                  id="moveRate"
+                  data-save="moveRate"
+                  value="9m"
+                />
+              </div>
+              <div class="stat-pill">
+                <label for="baseAttack">BA (Base Atq.)</label>
+                <input
+                  type="number"
+                  id="baseAttack"
+                  data-save="baseAttack"
+                  value="1"
+                />
+              </div>
+            </div>
+
+            <div class="combat-stats-row">
+              <div class="stat-pill">
+                <label for="armorBonus">Bônus Armadura</label>
+                <input
+                  type="number"
+                  id="armorBonus"
+                  data-save="armorBonus"
+                  value="0"
+                />
+              </div>
+              <div class="stat-pill">
+                <label for="shieldBonus">Bônus Escudo</label>
+                <input
+                  type="number"
+                  id="shieldBonus"
+                  data-save="shieldBonus"
+                  value="0"
+                />
+              </div>
+              <div class="stat-pill">
+                <label for="miscCaBonus">Outros CA</label>
+                <input
+                  type="number"
+                  id="miscCaBonus"
+                  data-save="miscCaBonus"
+                  value="0"
+                />
+              </div>
+              <div class="stat-pill highlight-pill">
+                <label>CA Total</label>
+                <div id="totalCa" class="big-calc">10</div>
+              </div>
+            </div>
+
+            <div class="combat-stats-row">
+              <div class="stat-pill">
+                <label for="jpBase">JP Base Classe</label>
+                <input type="number" id="jpBase" data-save="jpBase" value="5" />
+              </div>
+              <div class="stat-pill highlight-pill">
+                <label>JPD (DES)</label>
+                <div id="valJpd" class="big-calc">5</div>
+              </div>
+              <div class="stat-pill highlight-pill">
+                <label>JPC (CON)</label>
+                <div id="valJpc" class="big-calc">5</div>
+              </div>
+              <div class="stat-pill highlight-pill">
+                <label>JPS (SAB)</label>
+                <div id="valJps" class="big-calc">5</div>
+              </div>
+            </div>
+
+            <div class="combat-stats-row">
+              <div class="stat-pill">
+                <label>Ataque Corpo a Corpo</label>
+                <div id="meleeAttackTotal" class="calc-sub">+1</div>
+              </div>
+              <div class="stat-pill">
+                <label>Ataque à Distância</label>
+                <div id="rangedAttackTotal" class="calc-sub">+1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABELA DE ARMAS E TALENTOS DE LADRÃO -->
+        <div class="sheet-main-columns">
+          <div class="sheet-box">
+            <h3>Armas &amp; Ataques</h3>
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>Arma</th>
+                  <th>Bônus Atq</th>
+                  <th>Dano</th>
+                  <th>Alcance / Notas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn1Name"
+                      placeholder="Ex: Espada Longa"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn1Atk"
+                      class="num-sm"
+                      placeholder="+2"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn1Dmg"
+                      class="num-sm"
+                      placeholder="1d8+1"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn1Note"
+                      placeholder="Corte / Maestria"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn2Name"
+                      placeholder="Ex: Arco Curto"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn2Atk"
+                      class="num-sm"
+                      placeholder="+1"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn2Dmg"
+                      class="num-sm"
+                      placeholder="1d6"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn2Note"
+                      placeholder="15m/30m/45m"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn3Name"
+                      placeholder="Ex: Adaga"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn3Atk"
+                      class="num-sm"
+                      placeholder="+1"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn3Dmg"
+                      class="num-sm"
+                      placeholder="1d4"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      data-save="wpn3Note"
+                      placeholder="Arremesso"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="margin-top: 1rem">
+              Talentos de Ladrão (1d6 — Base 1, Máx 5)
+            </h3>
+            <div class="thief-grid">
+              <label
+                >Armadilhas:
+                <input
+                  type="number"
+                  data-save="thiefTraps"
+                  class="num-sm"
+                  value="1"
+                  min="1"
+                  max="5"
+              /></label>
+              <label
+                >Arrombar:
+                <input
+                  type="number"
+                  data-save="thiefLocks"
+                  class="num-sm"
+                  value="1"
+                  min="1"
+                  max="5"
+              /></label>
+              <label
+                >Escalar:
+                <input
+                  type="number"
+                  data-save="thiefClimb"
+                  class="num-sm"
+                  value="1"
+                  min="1"
+                  max="5"
+              /></label>
+              <label
+                >Furtividade:
+                <input
+                  type="number"
+                  data-save="thiefStealth"
+                  class="num-sm"
+                  value="1"
+                  min="1"
+                  max="5"
+              /></label>
+              <label
+                >Punga:
+                <input
+                  type="number"
+                  data-save="thiefPickpocket"
+                  class="num-sm"
+                  value="1"
+                  min="1"
+                  max="5"
+              /></label>
+              <label
+                >Ouvir Ruídos:
+                <input
+                  type="number"
+                  data-save="thiefHear"
+                  class="num-sm"
+                  value="2"
+                  min="1"
+                  max="5"
+              /></label>
+            </div>
+          </div>
+
+          <div class="sheet-box">
+            <h3>Equipamentos, Tesouros &amp; Magias Memorizadas</h3>
+            <div class="combat-stats-row">
+              <div class="stat-pill">
+                <label for="coinsPo">PO (Ouro)</label>
+                <input
+                  type="number"
+                  id="coinsPo"
+                  data-save="coinsPo"
+                  value="0"
+                />
+              </div>
+              <div class="stat-pill">
+                <label for="coinsPp">PP (Prata)</label>
+                <input
+                  type="number"
+                  id="coinsPp"
+                  data-save="coinsPp"
+                  value="0"
+                />
+              </div>
+              <div class="stat-pill">
+                <label for="coinsPc">PC (Cobre)</label>
+                <input
+                  type="number"
+                  id="coinsPc"
+                  data-save="coinsPc"
+                  value="0"
+                />
+              </div>
+              <div class="stat-pill">
+                <label for="loadTotal">Carga (Atual/Máx)</label>
+                <input
+                  type="text"
+                  id="loadTotal"
+                  data-save="loadTotal"
+                  placeholder="12 / 20"
+                />
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 0.7rem">
+              <label for="gearNotes"
+                >Mochila, Armaduras, Poções &amp; Tesouros</label
+              >
+              <textarea
+                id="gearNotes"
+                data-save="gearNotes"
+                rows="4"
+                placeholder="Mochila, 3 tochas, corda 15m, rações (5 dias), odre, símbolo sagrado..."
+              ></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="spellsNotes"
+                >Habilidades de Classe, Idiomas &amp; Grimório / Magias</label
+              >
+              <textarea
+                id="spellsNotes"
+                data-save="spellsNotes"
+                rows="4"
+                placeholder="Idiomas: Comum... | Magias 1º Círculo: Mísseis Mágicos, Sono, Curar Ferimentos Leves..."
+              ></textarea>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. Passo a Passo do Meu Turno em Combate -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">⚔️ Passo a Passo do Meu Turno em Combate</h2>
-          <span class="text-muted" style="font-size:0.8rem;">Cada rodada dura 10 segundos</span>
-        </div>
+      <!-- ABA 1: RAÇAS -->
+      <section id="racas" class="tab-content active">
+        <h2>Raças Jogáveis (Livro I &amp; Livro II)</h2>
+        <p class="section-note">
+          Todas as raças possuem Movimento base (em metros/turno), Infravisão
+          (quando aplicável), Alinhamento típico e habilidades raciais.
+        </p>
 
-        <div class="grid-4" style="margin-bottom: 14px;">
-          <div class="info-box">
-            <span class="step-badge">Passo 1 • Ordem</span>
-            <h4>Os 3 Blocos de Turno</h4>
-            <p>O combate sempre acontece nesta sequência:</p>
-            <p style="margin-top:6px;">
-              <strong class="text-emerald">1º Heróis Rápidos</strong> (passaram na Iniciativa)<br />
-              <strong class="text-red">2º Inimigos / Monstros</strong><br />
-              <strong class="text-amber">3º Heróis Lentos</strong> (falharam na Iniciativa)
-            </p>
-          </div>
-
-          <div class="info-box">
-            <span class="step-badge">Passo 2 • Ações</span>
-            <h4>1 Movimento + 1 Ação</h4>
-            <p>No seu turno, você pode:</p>
-            <ul style="margin-top:6px;">
-              <li><strong>Mover:</strong> até seu <span class="sigla" data-tip="MV = Movimento em metros por rodada (geralmente 9m ou 6m)">MV</span> em metros.</li>
-              <li><strong>Agir:</strong> atacar, conjurar magia, beber poção, usar item ou correr (dobrando seu <span class="sigla" data-tip="MV = Movimento">MV</span>).</li>
-            </ul>
-          </div>
-
-          <div class="info-box">
-            <span class="step-badge">Passo 3 • Críticos</span>
-            <h4>20 Natural &amp; 1 Natural</h4>
-            <ul style="margin-top:4px;">
-              <li><strong>20 no d20:</strong> Acerto automático! Você rola o <strong>dobro dos dados da arma</strong> (ex: 1d8+2 vira 2d8+2).</li>
-              <li><strong>1 no d20:</strong> Erro automático, mesmo que seu bônus seja alto.</li>
-            </ul>
-          </div>
-
-          <div class="info-box box-danger">
-            <span class="step-badge" style="background:#a83232; color:#fff;">Passo 4 • 0 PV</span>
-            <h4>Caí a 0 Pontos de Vida!</h4>
-            <p>Você cai inconsciente e começa a sangrar. No seu próximo turno, role <strong>1d20 &le; <span class="sigla" data-tip="JPC = Jogada de Proteção de Constituição">JPC</span></strong>:</p>
-            <ul style="margin-top:4px;">
-              <li><strong>Passou:</strong> Estabiliza com 1 <span class="sigla" data-tip="PV = Pontos de Vida">PV</span> (continua desmaiado até ser curado).</li>
-              <li><strong>Falhou:</strong> O personagem morre.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Sobrevivência e Exploração OSR para Jogadores -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">🧭 Sobrevivência na Masmorra &amp; Descanso (Estilo Old School)</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="info-box">
-            <h4>🔍 Descreva antes de Pedir Dados</h4>
-            <p>No Old Dragon 2, a criatividade do jogador vence armadilhas sem precisar rolar dados:</p>
-            <ul style="margin-top:6px;">
-              <li>Se você disser <em>"bato no fundo falso da estante com o cabo da lança"</em> ou <em>"jogo água no chão para ver onde escorre"</em>, você descobre <strong>automaticamente</strong>!</li>
-              <li>Rolagens de busca só servem quando você faz uma varredura genérica na sala inteira (gastando 10 minutos).</li>
-            </ul>
-          </div>
-
-          <div class="info-box">
-            <h4>🕯️ Luz, Portas e Recursos</h4>
+        <h3>Livro I — Raças Básicas</h3>
+        <div class="grid-cards">
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>Humano</h3>
+              <span class="badge lb1">LB1</span>
+            </div>
             <ul>
-              <li><strong>Não ande no escuro:</strong> Sem tocha ou lanterna, humanos e halflings ficam <strong>cegos</strong> (não atacam à distância, não leem pergaminhos e sofrem penalidades severas).</li>
-              <li><strong>Duração do fogo:</strong> Uma <strong>Tocha</strong> dura 1 hora (6 turnos); uma <strong>Lanterna</strong> com óleo dura 4 horas (24 turnos).</li>
-              <li><strong>Portas emperradas:</strong> Exigem teste de <span class="sigla" data-tip="FOR = Força">FOR</span> para arrombar (faz barulho e pode alertar monstros).</li>
+              <li>
+                <strong>Movimento:</strong> 9m |
+                <strong>Infravisão:</strong> Não
+              </li>
+              <li><strong>Alinhamento:</strong> Qualquer</li>
+              <li><strong>Aprendizado:</strong> +10% em todo XP recebido.</li>
+              <li>
+                <strong>Adaptabilidade:</strong> +1 em uma Jogada de Proteção
+                (JP) à escolha (JPD, JPC ou JPS).
+              </li>
             </ul>
-          </div>
+          </article>
 
-          <div class="info-box">
-            <h4>⛺ Descanso Curto &amp; Descanso Longo</h4>
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>Anão</h3>
+              <span class="badge lb1">LB1</span>
+            </div>
             <ul>
-              <li><strong>Descanso Curto (10 min):</strong> Após um combate, você pode parar para enfaixar ferimentos e recuperar <strong>1d4 + Mod. <span class="sigla" data-tip="CON = Constituição">CON</span></strong> de <span class="sigla" data-tip="PV = Pontos de Vida">PV</span> (apenas <strong>1 vez por dia</strong>).</li>
-              <li><strong>Descanso Longo (8 horas de sono):</strong> Em local seguro, recupera <strong>1d6 + Mod. <span class="sigla" data-tip="CON = Constituição">CON</span></strong> de <span class="sigla" data-tip="PV = Pontos de Vida">PV</span> e permite que Magos e Clérigos preparem suas magias novamente.</li>
+              <li>
+                <strong>Movimento:</strong> 6m |
+                <strong>Infravisão:</strong> 18m
+              </li>
+              <li><strong>Alinhamento:</strong> Ordem</li>
+              <li>
+                <strong>Mineradores:</strong> Detectam anomalias em pedras e
+                subterrâneos (1-2 em 1d6; 1-4 procurando).
+              </li>
+              <li><strong>Vigoroso:</strong> +1 em JPC (Constituição).</li>
+              <li>
+                <strong>Armas Grandes:</strong> Restrição a armas grandes
+                (exceto armas forjadas por anões médias/pequenas).
+              </li>
+              <li>
+                <strong>Inimigos:</strong> Ataques fáceis contra Orcs, Ogros e
+                Hobgoblins.
+              </li>
             </ul>
-          </div>
+          </article>
+
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>Elfo</h3>
+              <span class="badge lb1">LB1</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Movimento:</strong> 9m |
+                <strong>Infravisão:</strong> 18m
+              </li>
+              <li><strong>Alinhamento:</strong> Neutro</li>
+              <li>
+                <strong>Percepção Natural:</strong> Detectam portas secretas (1
+                em 1d6; 1-2 procurando).
+              </li>
+              <li><strong>Graciosos:</strong> +1 em JPD (Destreza).</li>
+              <li><strong>Arma Racial:</strong> +1 no dano com arcos.</li>
+              <li>
+                <strong>Imunidades:</strong> Imunes a sono mágico e paralisia de
+                Carniçais.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>Halfling</h3>
+              <span class="badge lb1">LB1</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Movimento:</strong> 6m |
+                <strong>Infravisão:</strong> Não
+              </li>
+              <li><strong>Alinhamento:</strong> Neutro</li>
+              <li>
+                <strong>Furtivos:</strong> Esconder-se (1-2 em 1d6; +1 em
+                Talentos de Ladrão).
+              </li>
+              <li><strong>Destemidos:</strong> +1 em JPS (Sabedoria).</li>
+              <li>
+                <strong>Bons de Mira:</strong> Ataques fáceis com armas de
+                arremesso.
+              </li>
+              <li>
+                <strong>Pequenos:</strong> +1 na CA contra criaturas grandes ou
+                maiores; restrição a armas grandes.
+              </li>
+            </ul>
+          </article>
         </div>
-      </section>
-    </div>
 
-    <!-- ======================================================================
-         ABA 2: CLASSES & ESPECIALIZAÇÕES + MODIFICADORES DE ATRIBUTO
-         ====================================================================== -->
-    <div id="panel-classes" class="tab-panel">
-
-      <!-- 1. Guerreiro -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">⚔️ Guerreiro &amp; Suas Especializações (<span class="sigla" data-tip="DV = Dados de Vida">DV</span>: d10 | Melhor Ataque)</h2>
-          <span class="role-tag">Papel: Linha de frente, proteção e dano físico</span>
-        </div>
-        <div class="grid-2">
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Guerreiro (Classe Base)</strong>
-              <span class="class-badge">Todas Armas e Armaduras</span>
+        <h3>Livro II — Raças Expandidas</h3>
+        <div class="grid-cards">
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>Gnomo</h3>
+              <span class="badge lb2">LB2</span>
             </div>
-            <p>Especialista absoluto em combate. Ganha <strong>+1 de <span class="sigla" data-tip="BA = Bônus de Ataque">BA</span> por nível</strong>, escolhe uma <strong>Maestria em Arma</strong> (+1 ataque e +1 dano na arma favorita; ataques extras nos níveis 6 e 11) e pode <strong>Aparar</strong> golpes sacrificando seu escudo ou arma.</p>
-          </div>
+            <ul>
+              <li>
+                <strong>Movimento:</strong> 6m |
+                <strong>Infravisão:</strong> 18m
+              </li>
+              <li><strong>Alinhamento:</strong> Neutro</li>
+              <li>
+                <strong>Avaliadores:</strong> Identificam valor de gemas e
+                mecanismos complexos (1-4 em 1d6).
+              </li>
+              <li>
+                <strong>Sagazes:</strong> +1 em JPS (Sabedoria) contra ilusões e
+                efeitos mentais.
+              </li>
+              <li><strong>Vigorosos:</strong> +1 em JPC (Constituição).</li>
+              <li>
+                <strong>Restrição:</strong> Apenas armas pequenas ou médias.
+              </li>
+            </ul>
+          </article>
 
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Bárbaro (Especialização)</strong>
-              <span class="class-badge">Armaduras Leves / Escudos</span>
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>Meio-Elfo</h3>
+              <span class="badge lb2">LB2</span>
             </div>
-            <p>Guerreiro selvagem de vigor sobre-humano. Soma seu modificador de <span class="sigla" data-tip="CON = Constituição">CON</span> na <span class="sigla" data-tip="CA = Classe de Armadura">CA</span> sem armaduras pesadas, entra em <strong>Fúria Bárbara</strong> (+dano e resistência mental) e possui resistência natural contra magias e venenos.</p>
-          </div>
+            <ul>
+              <li>
+                <strong>Movimento:</strong> 9m | <strong>Infravisão:</strong> 9m
+              </li>
+              <li><strong>Alinhamento:</strong> Caos ou Neutro</li>
+              <li><strong>Aprendizado:</strong> +5% em todo XP recebido.</li>
+              <li>
+                <strong>Graciosos e Adaptáveis:</strong> +1 em JPD ou +1 em uma
+                JP à escolha.
+              </li>
+              <li>
+                <strong>Percepção:</strong> Detecta portas secretas (1 em 1d6
+                procurando).
+              </li>
+              <li>
+                <strong>Imunidade Parcial:</strong> Resistente a sono mágico e
+                paralisia de Carniçais.
+              </li>
+            </ul>
+          </article>
 
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Paladino (Especialização)</strong>
-              <span class="class-badge">Alinhamento Ordem</span>
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>Meio-Orc</h3>
+              <span class="badge lb2">LB2</span>
             </div>
-            <p>Campeão sagrado da Ordem. Imune a doenças, protege aliados com <strong>Aura de Proteção</strong>, cura ferimentos com <strong>Imposição de Mãos</strong> (2 <span class="sigla" data-tip="PV = Pontos de Vida">PV</span> por nível/dia), usa <strong>Destruir o Mal</strong> e ganha montaria sagrada.</p>
-          </div>
+            <ul>
+              <li>
+                <strong>Movimento:</strong> 9m |
+                <strong>Infravisão:</strong> 18m
+              </li>
+              <li><strong>Alinhamento:</strong> Caos</li>
+              <li><strong>Vigoroso:</strong> +1 em JPC (Constituição).</li>
+              <li>
+                <strong>Feroz:</strong> Bônus em ataques corpo a corpo quando
+                ferido ou em combate cerrado.
+              </li>
+              <li>
+                <strong>Estigma Social:</strong> Penalidade em reações iniciais
+                com povos civilizados.
+              </li>
+            </ul>
+          </article>
 
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Arqueiro (Especialização)</strong>
-              <span class="class-badge">Armaduras Leves/Médias</span>
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>Goblin</h3>
+              <span class="badge lb2">LB2</span>
             </div>
-            <p>Atirador de elite. Recebe <strong>Tiro Certeiro</strong> (+1 ataque e dano em alcance curto), <strong>Tiro Rápido</strong> (disparos extras por rodada), ignora cobertura parcial e fabrica flechas especiais.</p>
-          </div>
-
-          <div class="class-card" style="grid-column: span 2;">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Anão Aventureiro &amp; Cavaleiro (Especializações Marciais)</strong>
-              <span class="class-badge">Defesa &amp; Cavalaria</span>
-            </div>
-            <p><strong>Anão Aventureiro:</strong> Muralha subterrânea, ganha bônus de <span class="sigla" data-tip="CA = Classe de Armadura">CA</span> contra monstros grandes, não pode ser derrubado e tem bônus em <span class="sigla" data-tip="JPC = Jogada de Proteção de Constituição">JPC</span>. <strong>Cavaleiro:</strong> Mestre da montaria, realiza investidas devastadoras com lança e inspira aliados.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Clérigo -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">✝️ Clérigo &amp; Suas Especializações (<span class="sigla" data-tip="DV = Dados de Vida">DV</span>: d8 | Magia Divina)</h2>
-          <span class="role-tag">Papel: Cura, suporte blindado e combate a mortos-vivos</span>
-        </div>
-        <div class="grid-3">
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Clérigo (Base)</strong>
-              <span class="class-badge">Armas de Impacto</span>
-            </div>
-            <p>Usa qualquer armadura e escudo, mas apenas armas sem corte (maças, martelos, bordões). Conjura <strong>Magias Divinas</strong>, usa <strong>Afastar Mortos-Vivos</strong> e <strong>Cura Milagrosa</strong> (converte qualquer magia preparada em cura na hora).</p>
-          </div>
-
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Druida (Especialização)</strong>
-              <span class="class-badge">Neutro • Sem Metal</span>
-            </div>
-            <p>Guardião das florestas (não usa armaduras de metal). Troca Cura Milagrosa por <strong>Empatia Selvagem</strong>, passo sem rastros, imunidade a venenos naturais e <strong>Forma Selvagem</strong> (transforma-se em animais).</p>
-          </div>
-
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Acadêmico (Especialização)</strong>
-              <span class="class-badge">Erudito &amp; Sábio</span>
-            </div>
-            <p>Sacerdote estudioso de tomos antigos. Usa apenas armaduras leves, mas possui <strong>Conhecimento Enciclopédico</strong>, identifica itens mágicos/idiomas e amplia o alcance de suas magias.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Ladrão -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">🗡️ Ladrão &amp; Suas Especializações (<span class="sigla" data-tip="DV = Dados de Vida">DV</span>: d6 | Talentos em 1d6)</h2>
-          <span class="role-tag">Papel: Batedor, desarmar armadilhas, fechaduras e emboscadas</span>
-        </div>
-        <div class="grid-2">
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Ladrão (Classe Base)</strong>
-              <span class="class-badge">Armaduras Leves • Sem Escudo</span>
-            </div>
-            <p>Especialista em masmorras. Faz <strong>Ataque Furtivo</strong> (+2 ataque e dano ×2, ×3 ou ×4 pelas costas) e possui os <strong>6 Talentos de Ladrão</strong> (<em>Armadilhas, Arrombar, Escalar, Furtividade, Punga, Ouvir Ruídos</em>) testados rolando <strong>1d6</strong>.</p>
-          </div>
-
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Ranger (Especialização)</strong>
-              <span class="class-badge">Rastreador &amp; Caçador</span>
-            </div>
-            <p>Explorador selvagem. Possui <strong>Inimigo Predileto</strong> (+1 ataque e dano contra monstros escolhidos), rastreamento infalível, empatia animal e magias divinas da natureza em níveis mais altos.</p>
-          </div>
-
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Bardo (Especialização)</strong>
-              <span class="class-badge">Música &amp; Lendas</span>
-            </div>
-            <p>Artista aventureiro. Usa <strong>Música de Bardo</strong> para inspirar aliados (+1 ataque e moral) ou fascinar inimigos, conhece lendas antigas e pode ler pergaminhos arcanos.</p>
-          </div>
-
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Assassino (Especialização)</strong>
-              <span class="class-badge">Venenos &amp; Disfarces</span>
-            </div>
-            <p>Infiltrador letal. Aprimora o <strong>Ataque Furtivo</strong> (chance de morte instantânea contra alvos surpresos), prepara <strong>Venenos</strong> e domina disfarces e falsificação.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Mago -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">🔮 Mago &amp; Suas Especializações (<span class="sigla" data-tip="DV = Dados de Vida">DV</span>: d4 | Magia Arcana)</h2>
-          <span class="role-tag">Papel: Controle de grupo, dano em área e utilidade mágica</span>
-        </div>
-        <div class="grid-2">
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Mago (Classe Base)</strong>
-              <span class="class-badge">Sem Armadura • 1º ao 9º Círculo</span>
-            </div>
-            <p>Usa apenas adagas ou cajados e <strong>nenhuma armadura ou escudo</strong> (se vestir, não conjura magias). Memoriza feitiços do seu <strong>Grimório</strong> e usa <strong>Ler Magias</strong> e <strong>Detectar Magias</strong> diariamente.</p>
-          </div>
-
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Ilusionista (Especialização)</strong>
-              <span class="class-badge">1º ao 6º Círculo • Magias <span class="sigla" data-tip="I = Magia Exclusiva de Ilusionista">I</span></span>
-            </div>
-            <p>Mestre das miragens. Conjura até o 6º círculo, mas recebe <strong>Magias Exclusivas (<span class="sigla" data-tip="I = Magia Exclusiva de Ilusionista">I</span>)</strong> gratuitas (nos níveis 1, 3, 6 e 10) sem gastar memorização e impõe <strong>-2 na <span class="sigla" data-tip="JP = Jogada de Proteção">JP</span></strong> contra suas ilusões.</p>
-          </div>
-
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Necromante (Especialização)</strong>
-              <span class="class-badge">1º ao 6º Círculo • Magias <span class="sigla" data-tip="N = Magia Exclusiva de Necromante">N</span></span>
-            </div>
-            <p>Estudioso da morte e dos mortos-vivos. Conjura até o 6º círculo, recebe <strong>Magias Exclusivas (<span class="sigla" data-tip="N = Magia Exclusiva de Necromante">N</span>)</strong> gratuitas, comanda mortos-vivos e tem bônus em <span class="sigla" data-tip="JPC = Jogada de Proteção de Constituição">JPC</span> contra doenças e dreno de vida.</p>
-          </div>
-
-          <div class="class-card">
-            <div class="class-card-header">
-              <strong class="text-amber" style="font-size:0.96rem;">Elfo Aventureiro (Especialização)</strong>
-              <span class="class-badge">Espada &amp; Magia Arcana</span>
-            </div>
-            <p>Combina esgrima élfica e arco com magia arcana. Pode conjurar suas magias mesmo vestindo armaduras leves élficas.</p>
-          </div>
+            <ul>
+              <li>
+                <strong>Movimento:</strong> 9m |
+                <strong>Infravisão:</strong> 18m
+              </li>
+              <li><strong>Alinhamento:</strong> Caos</li>
+              <li>
+                <strong>Furtivos e Ágeis:</strong> +1 em JPD; facilidade para se
+                esconder e mover em silêncio.
+              </li>
+              <li>
+                <strong>Sensibilidade à Luz:</strong> Penalidade sob luz solar
+                direta intensa.
+              </li>
+              <li>
+                <strong>Pequenos:</strong> Restrição a armas grandes e armaduras
+                pesadas humanas.
+              </li>
+            </ul>
+          </article>
         </div>
       </section>
 
-      <!-- Tabelas de Modificadores de Atributos e Magias Extras -->
-      <div class="grid-2">
-        <section class="card searchable-block">
-          <div class="card-header">
-            <h3 class="card-title">📈 Tabela de Modificadores de Atributo</h3>
-          </div>
+      <!-- ABA 2: CLASSES E ESPECIALIZAÇÕES -->
+      <section id="classes" class="tab-content">
+        <h2>Valores Iniciais de Nível 1 por Classe (LB1)</h2>
+        <div class="table-wrapper searchable">
           <table>
             <thead>
               <tr>
-                <th>Valor do Atributo</th>
-                <th>Modificador</th>
-                <th>Efeito na Ficha</th>
+                <th>Classe</th>
+                <th>Dado de Vida (PV Nv. 1)</th>
+                <th>Base de Ataque (BA)</th>
+                <th>JP Base</th>
+                <th>Armas &amp; Armaduras</th>
+                <th>Habilidades de Nível 1</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td class="mono">2 – 3</td><td class="mono text-red">-3</td><td>Penalidade severa</td></tr>
-              <tr><td class="mono">4 – 5</td><td class="mono text-red">-2</td><td>Penalidade alta</td></tr>
-              <tr><td class="mono">6 – 8</td><td class="mono text-red">-1</td><td>Penalidade leve</td></tr>
-              <tr><td class="mono">9 – 12</td><td class="mono text-muted">0</td><td>Média humana (sem bônus)</td></tr>
-              <tr><td class="mono">13 – 14</td><td class="mono text-emerald">+1</td><td>Acima da média</td></tr>
-              <tr><td class="mono">15 – 16</td><td class="mono text-emerald">+2</td><td>Excepcional</td></tr>
-              <tr><td class="mono">17 – 18</td><td class="mono text-emerald">+3</td><td>Heroico</td></tr>
-              <tr><td class="mono">19 – 20</td><td class="mono text-amber">+4</td><td>Lendário</td></tr>
+              <tr>
+                <td><strong>Guerreiro</strong></td>
+                <td>1d10 + CON</td>
+                <td>+1</td>
+                <td>5</td>
+                <td>Todas as armas e armaduras</td>
+                <td>
+                  Aparar (sacrifica escudo/arma para anular dano), Maestria em
+                  Arma (+1 ataque/dano).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Clérigo</strong></td>
+                <td>1d8 + CON</td>
+                <td>+1</td>
+                <td>5</td>
+                <td>Apenas armas impactantes; todas armaduras</td>
+                <td>
+                  Magias Divinas (1º círculo), Afastar Mortos-Vivos, Cura
+                  Milagrosa (troca magia memorizada por Curar Ferimentos).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Ladrão</strong></td>
+                <td>1d6 + CON</td>
+                <td>+1</td>
+                <td>5</td>
+                <td>Armas pequenas/médias; armaduras leves</td>
+                <td>
+                  Ataque Furtivo (x2 dano), Ouvir Ruídos, Talentos de Ladrão (2
+                  pontos iniciais).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Mago</strong></td>
+                <td>1d4 + CON</td>
+                <td>+0</td>
+                <td>5</td>
+                <td>Apenas adagas, cajados e dardos; sem armadura</td>
+                <td>
+                  Magias Arcanas (Grimório: 3 magias de 1º círculo), Ler Magias,
+                  Detectar Magias.
+                </td>
+              </tr>
             </tbody>
           </table>
-        </section>
+        </div>
 
-        <section class="card searchable-block">
-          <div class="card-header">
-            <h3 class="card-title">✨ Magias Extras (<span class="sigla" data-tip="INT = Inteligência (Mago)">INT</span> Mago / <span class="sigla" data-tip="SAB = Sabedoria (Clérigo)">SAB</span> Clérigo)</h3>
-          </div>
+        <h2>Especializações de Classe (Livro II)</h2>
+        <p class="section-note">
+          O jogador pode seguir a classe base pura (LB1) ou adotar uma das
+          especializações abaixo (LB2) desde o 1º nível:
+        </p>
+
+        <div class="grid-cards">
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>⚔️ Especializações de Guerreiro</h3>
+              <span class="badge lb2">LB2</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Bárbaro:</strong> Sem armaduras pesadas, alta
+                resistência (d12 PV), fúria e instinto selvagem.
+              </li>
+              <li>
+                <strong>Paladino:</strong> Guerreiro sagrado da Ordem, cura
+                pelas mãos, imunidade a doenças e aura protetora.
+              </li>
+              <li>
+                <strong>Arqueiro:</strong> Especialista em combate à distância,
+                tiros precisos e disparos múltiplos.
+              </li>
+              <li>
+                <strong>Cavaleiro / Gladiador:</strong> Combate montado, honra
+                cavaleiresca ou duelos táticos de arena.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>✨ Especializações de Clérigo</h3>
+              <span class="badge lb2">LB2</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Druida:</strong> Guardião da natureza, magias naturais,
+                empatia animal e metamorfose em níveis médios.
+              </li>
+              <li>
+                <strong>Acadêmico:</strong> Foco ampliado em conjuração divina,
+                idiomas e conhecimento sagrado.
+              </li>
+              <li>
+                <strong>Proscrito:</strong> Conexão espiritual ancestral, totens
+                e rituais fora dos templos urbanos.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>🗡️ Especializações de Ladrão</h3>
+              <span class="badge lb2">LB2</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Assassino:</strong> Mestre em venenos, disfarces e
+                ataques furtivos letais.
+              </li>
+              <li>
+                <strong>Bardo:</strong> Inspiração musical para aliados,
+                conhecimento de lendas e conjuração arcana leve.
+              </li>
+              <li>
+                <strong>Ranger:</strong> Rastreador, sobrevivência nos ermos,
+                inimigo predileto e combate com duas armas.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <div class="card-header">
+              <h3>🔮 Especializações de Mago</h3>
+              <span class="badge lb2">LB2</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Ilusionista:</strong> Lista exclusiva de magias de
+                ilusão, manipulação sensorial e engano.
+              </li>
+              <li>
+                <strong>Necromante:</strong> Manipulação de energia negativa,
+                controle de mortos-vivos e magias sombrias.
+              </li>
+              <li>
+                <strong>Adivinho:</strong> Foco em premonição, detecção e
+                leitura dos planos.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABA 3: PROGRESSÃO E XP -->
+      <section id="progressao" class="tab-content">
+        <h2>Regras de Experiência (XP), Atributos &amp; Alinhamento</h2>
+
+        <div class="grid-cards">
+          <article class="card highlight-card searchable">
+            <h3>💰 Regra Clássica de Evolução (XP por Tesouro)</h3>
+            <ul>
+              <li>
+                <strong>1 PO = 1 XP:</strong> No Old Dragon 2, a maior fonte de
+                experiência para subir de nível não é apenas derrotar monstros,
+                mas
+                <strong
+                  >resgatar tesouros e trazê-los em segurança de volta para a
+                  cidade</strong
+                >.
+              </li>
+              <li>
+                <strong>Divisão:</strong> Todo ouro e valor de gemas/joias
+                recuperados são convertidos em XP e divididos entre os
+                sobreviventes (Humanos recebem +10% e Meio-Elfos +5%).
+              </li>
+              <li>
+                <strong>Monstros:</strong> Concedem XP fixo conforme seus Dados
+                de Vida (DV) e habilidades especiais.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <h3>🎲 Atributos &amp; Jogadas de Proteção (OD2)</h3>
+            <ul>
+              <li>
+                <strong>Modificadores:</strong> 3-4 (-3) | 5-6 (-2) | 7-8 (-1) |
+                9-12 (0) | 13-14 (+1) | 15-16 (+2) | 17-18 (+3).
+              </li>
+              <li>
+                <strong>Jogada de Proteção (JP):</strong> Role
+                <strong>1d20</strong> e tire <strong>igual ou menor</strong> que
+                sua JP ajustada:
+              </li>
+              <li>
+                <strong>JPD:</strong> JP Base + Mod. Destreza (esquivas,
+                armadilhas, sopros).
+              </li>
+              <li>
+                <strong>JPC:</strong> JP Base + Mod. Constituição (venenos,
+                doenças, morte).
+              </li>
+              <li>
+                <strong>JPS:</strong> JP Base + Mod. Sabedoria (magias mentais,
+                ilusões, medo).
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <h3>⚖️ Alinhamento &amp; Idiomas</h3>
+            <ul>
+              <li>
+                <strong>Ordem:</strong> Honra, leis, civilização, cooperação e
+                proteção aos inocentes.
+              </li>
+              <li>
+                <strong>Neutro:</strong> Equilíbrio natural, pragmatismo ou
+                ausência de vínculo extremo.
+              </li>
+              <li>
+                <strong>Caos:</strong> Liberdade absoluta, individualismo,
+                imprevisibilidade ou destruição.
+              </li>
+              <li>
+                <strong>Idiomas:</strong> Todos falam <em>Comum</em> + idioma
+                racial. Inteligência 13+ concede idiomas extras (+1 por ponto de
+                modificador de INT).
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <h2>Tabela de Progressão por Classe (Níveis 1 a 10)</h2>
+        <div class="table-wrapper searchable">
           <table>
             <thead>
               <tr>
-                <th>INT ou SAB</th>
-                <th>1º Círculo</th>
-                <th>2º Círculo</th>
-                <th>3º Círculo</th>
+                <th>Nível</th>
+                <th>XP Guerreiro</th>
+                <th>XP Clérigo</th>
+                <th>XP Ladrão</th>
+                <th>XP Mago</th>
+                <th>BA (Guerreiro / Clérigo &amp; Ladrão / Mago)</th>
+                <th>JP Base</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td class="mono">Até 12</td><td>—</td><td>—</td><td>—</td></tr>
-              <tr><td class="mono text-amber">13 – 14</td><td class="mono text-emerald">+1</td><td>—</td><td>—</td></tr>
-              <tr><td class="mono text-amber">15 – 16</td><td class="mono text-emerald">+1</td><td class="mono text-emerald">+1*</td><td>—</td></tr>
-              <tr><td class="mono text-amber">17 – 18</td><td class="mono text-emerald">+2</td><td class="mono text-emerald">+1*</td><td>—</td></tr>
-              <tr><td class="mono text-amber">19 – 20</td><td class="mono text-emerald">+2</td><td class="mono text-emerald">+2*</td><td class="mono text-emerald">+1*</td></tr>
+              <tr>
+                <td><strong>1º</strong></td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td>+1 / +1 / +0</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td><strong>2º</strong></td>
+                <td>2.000</td>
+                <td>1.500</td>
+                <td>1.250</td>
+                <td>2.500</td>
+                <td>+2 / +1 / +1</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td><strong>3º</strong></td>
+                <td>4.000</td>
+                <td>3.000</td>
+                <td>2.500</td>
+                <td>5.000</td>
+                <td>+3 / +2 / +1</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td><strong>4º</strong></td>
+                <td>8.000</td>
+                <td>6.000</td>
+                <td>5.000</td>
+                <td>10.000</td>
+                <td>+4 / +2 / +1</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td><strong>5º</strong></td>
+                <td>16.000</td>
+                <td>12.000</td>
+                <td>10.000</td>
+                <td>20.000</td>
+                <td>+5 / +3 / +2</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td><strong>6º</strong></td>
+                <td>32.000</td>
+                <td>24.000</td>
+                <td>20.000</td>
+                <td>40.000</td>
+                <td>+6 / +3 / +2</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td><strong>7º</strong></td>
+                <td>64.000</td>
+                <td>48.000</td>
+                <td>40.000</td>
+                <td>80.000</td>
+                <td>+7 / +4 / +3</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td><strong>8º</strong></td>
+                <td>128.000</td>
+                <td>96.000</td>
+                <td>80.000</td>
+                <td>160.000</td>
+                <td>+8 / +4 / +3</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td><strong>9º</strong></td>
+                <td>256.000</td>
+                <td>192.000</td>
+                <td>160.000</td>
+                <td>320.000</td>
+                <td>+9 / +5 / +4</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td><strong>10º</strong></td>
+                <td>384.000</td>
+                <td>288.000</td>
+                <td>240.000</td>
+                <td>480.000</td>
+                <td>+10 / +5 / +4</td>
+                <td>9</td>
+              </tr>
             </tbody>
           </table>
-          <p class="text-muted" style="font-size:0.78rem; margin-top:8px;">*Você só ganha a magia bônus de um círculo quando sua classe atingir o nível necessário para conjurar aquele círculo.</p>
-        </section>
-      </div>
-    </div>
-
-    <!-- ======================================================================
-         ABA 3: GRIMÓRIO (MAGIAS ARCANAS E DIVINAS/CLÉRIGO)
-         ====================================================================== -->
-    <div id="panel-grimorio" class="tab-panel">
-
-      <!-- Regras de Memorização e Conjuração para Jogadores -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">📖 Como Funciona a Magia no Old Dragon 2</h2>
-        </div>
-        <div class="grid-3">
-          <div class="info-box">
-            <h4>🔮 Magos (Grimório)</h4>
-            <p>Todo dia após descansar, você escolhe quais magias escritas no seu <strong>Grimório</strong> vai memorizar. Ao lançar uma magia, ela sai da sua mente até o próximo preparo. Você pode memorizar a mesma magia mais de uma vez.</p>
-          </div>
-          <div class="info-box">
-            <h4>✝️ Clérigos (Oração &amp; Cura)</h4>
-            <p>Você não usa livro: reza diariamente e escolhe livremente de <strong>toda a lista divina</strong> dos círculos que seu nível permite. Além disso, pode sacrificar qualquer magia preparada para lançar <em>Curar Ferimentos</em> na hora!</p>
-          </div>
-          <div class="info-box box-danger">
-            <h4>⚠️ Cuidado ao Conjurar em Combate</h4>
-            <p>Você precisa ter <strong>mãos livres</strong> para gesticular, <strong>falar livremente</strong> e estar em solo firme. Se sofrer <strong>qualquer dano</strong> na rodada antes de terminar a conjuração, você perde a magia sem efeito!</p>
-          </div>
         </div>
       </section>
 
-      <!-- Lista Pesquisável de Magias -->
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">✨ Lista de Magias (Arcanas &amp; Divinas)</h2>
-          <span id="spellCountBadge" class="class-badge">64 Magias</span>
-        </div>
+      <!-- ABA 4: EQUIPAMENTOS, ARMAS E ARMADURAS -->
+      <section id="equipamentos" class="tab-content">
+        <h2>Armas Corpo a Corpo, Distância &amp; Pólvora (LB1 + LB2)</h2>
+        <p class="section-note">
+          Ouro Inicial: <strong>3d6 × 10 PO</strong>. Capacidade de Carga
+          baseada na Força (exceder reduz Movimento para 6m ou 3m).
+        </p>
 
-        <div class="filter-bar">
-          <select id="spellTraditionFilter" aria-label="Filtrar por tradição">
-            <option value="all">Todas as Magias (Arcanas + Clérigo)</option>
-            <option value="Arcana">🔮 Apenas Magias Arcanas (Mago)</option>
-            <option value="Divina">✝️ Apenas Magias Divinas (Clérigo)</option>
-          </select>
-
-          <select id="spellCircleFilter" aria-label="Filtrar por círculo">
-            <option value="all">Todos os Círculos</option>
-            <option value="1">1º Círculo</option>
-            <option value="2">2º Círculo</option>
-            <option value="3">3º Círculo</option>
-            <option value="4">4º Círculo</option>
-            <option value="5">5º Círculo</option>
-            <option value="6+">6º ao 9º Círculo</option>
-          </select>
-
-          <input
-            type="text"
-            id="spellTextFilter"
-            placeholder="Filtrar magia por nome ou efeito (ex: Curar, Sono, Bola de Fogo, Luz)..."
-            style="flex: 1; min-width: 240px;"
-          />
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width: 195px;">Magia</th>
-                <th style="width: 105px;">Tradição</th>
-                <th style="width: 90px;">Círculo</th>
-                <th style="width: 110px;">Alcance</th>
-                <th style="width: 120px;">Duração</th>
-                <th style="width: 100px;"><span class="sigla" data-tip="JP = Jogada de Proteção do alvo">JP</span></th>
-                <th>Efeito na Mesa</th>
-              </tr>
-            </thead>
-            <tbody id="spellsTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-
-    <!-- ======================================================================
-         ABA 4: ARMAS, ARMADURAS & ITENS DE AVENTURA
-         ====================================================================== -->
-    <div id="panel-itens" class="tab-panel">
-
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">🗡️ Armas Corpo a Corpo e à Distância (Preços em <span class="sigla" data-tip="PO = Peças de Ouro">PO</span>)</h2>
-        </div>
-        <div class="table-wrap">
+        <div class="table-wrapper searchable">
           <table>
             <thead>
               <tr>
                 <th>Arma</th>
-                <th>Categoria</th>
                 <th>Dano</th>
-                <th>Alcance</th>
-                <th>Peso</th>
+                <th>Tipo / Tamanho</th>
+                <th>Alcance / Observações</th>
                 <th>Preço</th>
-                <th>Observações &amp; Restrições</th>
               </tr>
             </thead>
-            <tbody id="weaponsTableBody"></tbody>
+            <tbody>
+              <tr>
+                <td><strong>Adaga</strong></td>
+                <td>1d4</td>
+                <td>Perfuração / Pequena</td>
+                <td>Arremesso (3m/6m/9m)</td>
+                <td>2 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Cajado / Clava</strong></td>
+                <td>1d6</td>
+                <td>Impacto / Média-Grande</td>
+                <td>Permitida para Magos e Clérigos</td>
+                <td>1-3 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Maça / Martelo de Guerra</strong></td>
+                <td>1d6 / 1d8</td>
+                <td>Impacto / Média</td>
+                <td>Arma principal de Clérigos</td>
+                <td>6-8 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Espada Curta</strong></td>
+                <td>1d6</td>
+                <td>Perfuração / Pequena</td>
+                <td>Ideal para Ladrões e combate com 2 armas</td>
+                <td>6 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Espada Longa</strong></td>
+                <td>1d8</td>
+                <td>Corte / Média</td>
+                <td>Arma versátil padrão de Guerreiros</td>
+                <td>10 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Espada Montante / Machado Grande</strong></td>
+                <td>1d10 / 1d12</td>
+                <td>Corte / Grande</td>
+                <td>Exige 2 mãos; proibida para Anões/Halflings</td>
+                <td>20-25 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Lança</strong></td>
+                <td>1d6</td>
+                <td>Perfuração / Média</td>
+                <td>Arremesso (6m/12m/18m); recebe investida</td>
+                <td>3 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Arco Curto</strong></td>
+                <td>1d6</td>
+                <td>Perfuração / Média</td>
+                <td>Alcance 15m/30m/45m (2 mãos)</td>
+                <td>15 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Arco Longo</strong></td>
+                <td>1d8</td>
+                <td>Perfuração / Grande</td>
+                <td>Alcance 20m/40m/60m (+1 dano para Elfos)</td>
+                <td>30 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Besta Leve / Pesada</strong></td>
+                <td>1d6 / 1d8</td>
+                <td>Perfuração / Média-Grande</td>
+                <td>Alta penetração; exige ação para recarregar</td>
+                <td>20-35 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Pistola (Pólvora - LB2)</strong></td>
+                <td>1d10</td>
+                <td>Perfuração / Pequena</td>
+                <td>
+                  Alcance curto ignora armadura; 1 rodada recarga; 1 natural
+                  falha
+                </td>
+                <td>150 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Mosquete (Pólvora - LB2)</strong></td>
+                <td>2d6</td>
+                <td>Perfuração / Grande</td>
+                <td>
+                  Alcance médio ignora armadura; 1 rodada recarga; 1 natural
+                  falha
+                </td>
+                <td>300 PO</td>
+              </tr>
+            </tbody>
           </table>
         </div>
-      </section>
 
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">🛡️ Armaduras &amp; Escudos (<span class="sigla" data-tip="CA = Classe de Armadura">CA</span> = 10 + Mod. <span class="sigla" data-tip="DES = Destreza">DES</span> + Armadura + Escudo)</h2>
-        </div>
-        <div class="table-wrap">
+        <h2>Armaduras &amp; Escudos (LB1 + LB2)</h2>
+        <div class="table-wrapper searchable">
           <table>
             <thead>
               <tr>
                 <th>Armadura / Escudo</th>
-                <th>Bônus <span class="sigla" data-tip="CA = Classe de Armadura">CA</span></th>
-                <th>Penalidade</th>
-                <th>Peso</th>
+                <th>Bônus na CA</th>
+                <th>Classe / Restrição</th>
                 <th>Preço</th>
-                <th>Quem Pode Usar &amp; Restrições</th>
-              </tr>
-            </thead>
-            <tbody id="armorsTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">⚖️ Capacidade de Carga &amp; Sobrecarga (Baseada na <span class="sigla" data-tip="FOR = Força">FOR</span>)</h2>
-          <span class="text-muted" style="font-size:0.78rem;">100 moedas = 1 kg • Carga acima da Leve reduz seu <span class="sigla" data-tip="MV = Movimento">MV</span></span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Valor de <span class="sigla" data-tip="FOR = Força">FOR</span></th>
-                <th>Carga Leve (<span class="sigla" data-tip="MV = Movimento">MV</span> Normal)</th>
-                <th>Carga Pesada (<span class="sigla" data-tip="MV = Movimento">MV</span> -3m)</th>
-                <th>Carga Máxima (<span class="sigla" data-tip="MV = Movimento">MV</span> -6m)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td class="mono">2 – 3</td><td class="mono text-emerald">Até 3 kg</td><td class="mono text-amber">4 – 6 kg</td><td class="mono text-red">7 – 10 kg</td></tr>
-              <tr><td class="mono">4 – 5</td><td class="mono text-emerald">Até 5 kg</td><td class="mono text-amber">6 – 10 kg</td><td class="mono text-red">11 – 15 kg</td></tr>
-              <tr><td class="mono">6 – 8</td><td class="mono text-emerald">Até 8 kg</td><td class="mono text-amber">9 – 15 kg</td><td class="mono text-red">16 – 25 kg</td></tr>
-              <tr><td class="mono">9 – 12</td><td class="mono text-emerald">Até 15 kg</td><td class="mono text-amber">16 – 30 kg</td><td class="mono text-red">31 – 45 kg</td></tr>
-              <tr><td class="mono">13 – 15</td><td class="mono text-emerald">Até 20 kg</td><td class="mono text-amber">21 – 40 kg</td><td class="mono text-red">41 – 60 kg</td></tr>
-              <tr><td class="mono">16 – 17</td><td class="mono text-emerald">Até 25 kg</td><td class="mono text-amber">26 – 50 kg</td><td class="mono text-red">51 – 75 kg</td></tr>
-              <tr><td class="mono">18</td><td class="mono text-emerald">Até 30 kg</td><td class="mono text-amber">31 – 60 kg</td><td class="mono text-red">61 – 90 kg</td></tr>
-              <tr><td class="mono">19 – 20</td><td class="mono text-emerald">Até 40 kg</td><td class="mono text-amber">41 – 80 kg</td><td class="mono text-red">81 – 120 kg</td></tr>
+              <tr>
+                <td><strong>Sem Armadura</strong></td>
+                <td>+0 (CA Base 10 + DES)</td>
+                <td>Todas (obrigatório para Magos)</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Armadura Acolchoada</strong></td>
+                <td>+1</td>
+                <td>Leve (Ladrões permitidos)</td>
+                <td>5 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Armadura de Couro</strong></td>
+                <td>+2</td>
+                <td>Leve (Ladrões e Druidas permitidos)</td>
+                <td>10 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Couro Batido / Gibão de Peles</strong></td>
+                <td>+3</td>
+                <td>Leve/Média (penalidade leve em furtividade)</td>
+                <td>25 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Cota de Malha</strong></td>
+                <td>+4</td>
+                <td>Média (Guerreiros, Clérigos, Paladinos)</td>
+                <td>60 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Armadura de Placas (Completa)</strong></td>
+                <td>+6</td>
+                <td>Pesada (reduz movimento para 6m)</td>
+                <td>300 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Escudo Pequeno / Broquel</strong></td>
+                <td>+1</td>
+                <td>Ocupa 1 mão (pode ser sacrificado no Aparar)</td>
+                <td>5 PO</td>
+              </tr>
+              <tr>
+                <td><strong>Escudo Grande / Torre (LB2)</strong></td>
+                <td>+2 (+3 vs distância)</td>
+                <td>
+                  Ocupa 1 mão; penalidade em ataque para não-especialistas
+                </td>
+                <td>15 PO</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="card searchable-block">
-        <div class="card-header">
-          <h2 class="card-title">🎒 Equipamentos Essenciais de Aventura</h2>
-          <span class="text-muted" style="font-size:0.78rem;">1 <span class="sigla" data-tip="PO = Peça de Ouro">PO</span> = 10 <span class="sigla" data-tip="PP = Peças de Prata">PP</span> = 100 <span class="sigla" data-tip="PC = Peças de Cobre">PC</span></span>
+      <!-- ABA 5: COMBATE E AÇÕES -->
+      <section id="combate" class="tab-content">
+        <h2>Regras Táticas de Combate &amp; Sequência de Turno (OD2)</h2>
+
+        <div class="callout-box searchable">
+          <strong>Sequência da Rodada de Combate (10 segundos):</strong>
+          1. <strong>Surpresa</strong> (1-2 em 1d6 se emboscado) → 2.
+          <strong>Iniciativa</strong> (Teste de Atributo: role 1d20 ≤ Destreza
+          ou Sabedoria; quem passa age <em>antes</em> dos monstros) → 3.
+          <strong>Ações dos Jogadores que passaram na Iniciativa</strong> → 4.
+          <strong>Ações dos Monstros</strong> → 5.
+          <strong>Ações dos Jogadores que falharam na Iniciativa</strong> → 6.
+          <strong>Teste de Moral</strong> (quando inimigos perdem 50% do grupo
+          ou o líder).
         </div>
-        <div class="table-wrap">
+
+        <div class="grid-cards">
+          <article class="card searchable">
+            <h3>⚔️ Resolução de Ataque &amp; CA</h3>
+            <ul>
+              <li>
+                <strong>Fórmula de Ataque:</strong>
+                <code
+                  >1d20 + BA + Mod. FOR (corpo a corpo) ou DES (distância) ≥ CA
+                  do alvo</code
+                >.
+              </li>
+              <li>
+                <strong>Classe de Armadura (CA):</strong>
+                <code>10 + Armadura + Escudo + Mod. DES</code>.
+              </li>
+              <li>
+                <strong>20 Natural (Crítico):</strong> Acerto automático e
+                <strong>dobra o dado de dano</strong> da arma (antes de somar
+                modificadores).
+              </li>
+              <li>
+                <strong>1 Natural (Falha Crítica):</strong> Erro automático
+                independente de bônus.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <h3>🏃 Ações no Turno</h3>
+            <ul>
+              <li>
+                <strong>Movimento + Ataque:</strong> Mover até o limite de
+                deslocamento (ex: 9m) e realizar 1 ataque.
+              </li>
+              <li>
+                <strong>Corrida:</strong> Move até o dobro do deslocamento, mas
+                não ataca e perde bônus de DES na CA.
+              </li>
+              <li>
+                <strong>Investida:</strong> Move até o dobro em linha reta e
+                ataca com <strong>+2 no ataque</strong>, mas sofre
+                <strong>-2 na CA</strong> até o próximo turno.
+              </li>
+              <li>
+                <strong>Recuo Tático:</strong> Desengaja do combate corpo a
+                corpo movendo metade do deslocamento sem sofrer ataque livre.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <h3>🎯 Modificadores Táticos</h3>
+            <ul>
+              <li>
+                <strong>Ataque Fácil / Difícil:</strong> Situações vantajosas ou
+                desfavoráveis concedem <strong>+2 ou -2</strong> no ataque (ou
+                rolagem extra de 1d20 conforme regra opcional).
+              </li>
+              <li>
+                <strong>Flanquear / Pelas Costas:</strong> +2 no ataque (Ladrão
+                pode realizar Ataque Furtivo).
+              </li>
+              <li>
+                <strong>Cobertura Parcial / Total:</strong> Alvo ganha +2 ou +4
+                na CA contra ataques à distância.
+              </li>
+              <li>
+                <strong>Combate com Duas Armas:</strong> Ataque primário com -2
+                e ataque secundário (arma leve) com -4.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <h3>💀 Morte, Agonizar &amp; Cura</h3>
+            <ul>
+              <li>
+                <strong>0 Pontos de Vida:</strong> O personagem cai inconsciente
+                e começa a <strong>agonizar</strong>.
+              </li>
+              <li>
+                <strong>Teste de Agonizar:</strong> A cada rodada com 0 PV, faz
+                uma <strong>JPC</strong>. Se falhar, morre.
+              </li>
+              <li>
+                <strong>Estabilizar:</strong> Um aliado adjacente pode gastar
+                uma ação para estancar ferimentos (teste de Sabedoria ou cura
+                mágica).
+              </li>
+              <li>
+                <strong>Descanso Completo:</strong> Uma noite tranquila de sono
+                recupera <code>1 PV + Mod. CON</code> (mínimo 1 PV).
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABA 6: EXPLORAÇÃO DE MASMORRA, LADRÃO E DOMÍNIOS -->
+      <section id="exploracao" class="tab-content">
+        <h2>Exploração de Masmorras, Talentos de Ladrão &amp; Domínios</h2>
+
+        <div class="grid-cards">
+          <article class="card searchable">
+            <h3>🕯️ Turnos de Masmorra &amp; Luz</h3>
+            <ul>
+              <li>
+                <strong>Turno de Exploração:</strong> Dura
+                <strong>10 minutos</strong> (diferente da rodada de combate de
+                10s).
+              </li>
+              <li>
+                <strong>Tocha:</strong> Ilumina raio de 9m e dura
+                <strong>6 turnos (1 hora)</strong>.
+              </li>
+              <li>
+                <strong>Lanterna com Óleo:</strong> Ilumina raio de 9m (ou facho
+                de 18m) e dura <strong>24 turnos (4 horas)</strong>.
+              </li>
+              <li>
+                <strong>Descanso Obrigatório:</strong> A cada 5 turnos
+                explorando/lutando, o grupo precisa descansar 1 turno ou sofre
+                penalidade de exaustão (-2 em ataques e testes).
+              </li>
+              <li>
+                <strong>Portas &amp; Busca:</strong> Abrir porta emperrada exige
+                Teste de Força. Procurar armadilhas/portas secretas consome
+                <strong>1 turno</strong> por sala (3m × 3m).
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <h3>🗝️ Os 6 Talentos de Ladrão (1d6)</h3>
+            <p style="font-size: 0.88rem; margin-bottom: 0.4rem">
+              Todos começam em <strong>1 em 1d6</strong>. No 1º nível o Ladrão
+              distribui <strong>+2 pontos</strong> (e ganha +2 pontos por nível,
+              máximo 5 em 1d6):
+            </p>
+            <ul>
+              <li>
+                <strong>Armadilhas:</strong> Encontrar e desarmar mecanismos e
+                armadilhas.
+              </li>
+              <li>
+                <strong>Arrombar:</strong> Abrir fechaduras e cadeados com
+                ferramentas de ladrão.
+              </li>
+              <li>
+                <strong>Escalar:</strong> Subir superfícies íngremes, muros e
+                penhascos sem equipamento.
+              </li>
+              <li>
+                <strong>Furtividade:</strong> Esconder-se nas sombras e mover-se
+                em silêncio (+1 se Halfling).
+              </li>
+              <li>
+                <strong>Punga:</strong> Bater carteiras, plantar objetos e
+                prestidigitação.
+              </li>
+              <li>
+                <strong>Ouvir Ruídos:</strong> Escutar atrás de portas ou
+                detectar aproximação (1-2 em 1d6 base).
+              </li>
+            </ul>
+          </article>
+
+          <article class="card searchable">
+            <h3>🏰 Domínios, Fortalezas &amp; Seguidores (LB2)</h3>
+            <ul>
+              <li>
+                <strong>Nível 9+ (Senhores da Guerra/Mestres):</strong>
+                Personagens podem reivindicar terras ermas, limpar monstros e
+                erguer fortalezas, templos, guildas ou torres arcanas.
+              </li>
+              <li>
+                <strong>Seguidores &amp; Mercenários:</strong> Atrai seguidores
+                leais e permite contratar soldados, carregadores e especialistas
+                (alquimistas, armeiros, sábios) pagos por mês em PO.
+              </li>
+              <li>
+                <strong>Renda &amp; Impostos:</strong> Domínios geram receita
+                mensal em PO e exigem gestão de moral dos camponeses e defesa
+                contra invasões.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABA 7: CLÉRIGO E GRIMÓRIO -->
+      <section id="magias" class="tab-content">
+        <h2>Tabela de Afastar Mortos-Vivos (Clérigo)</h2>
+        <p class="section-note">
+          O Clérigo ergue seu símbolo sagrado (1 ação) e rola
+          <strong>2d6</strong>. Se o resultado for igual ou maior que o número
+          na tabela, afasta 1d6 mortos-vivos por 1d6 turnos.
+          <strong>"D"</strong> significa destruição automática.
+        </p>
+
+        <div class="table-wrapper searchable">
           <table>
             <thead>
               <tr>
-                <th>Equipamento</th>
-                <th>Peso</th>
-                <th>Preço</th>
-                <th>Utilidade Prática na Masmorra</th>
+                <th>Nível do Clérigo</th>
+                <th>Esqueleto (1 DV)</th>
+                <th>Zumbi (2 DV)</th>
+                <th>Carniçal (3 DV)</th>
+                <th>Inumano / Aparição (4-5 DV)</th>
+                <th>Múmia / Espectro (6-7 DV)</th>
+                <th>Vampiro / Lich (8+ DV)</th>
               </tr>
             </thead>
-            <tbody id="gearTableBody"></tbody>
+            <tbody>
+              <tr>
+                <td><strong>1º Nível</strong></td>
+                <td>7</td>
+                <td>9</td>
+                <td>11</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>2º Nível</strong></td>
+                <td>5</td>
+                <td>7</td>
+                <td>9</td>
+                <td>11</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>3º Nível</strong></td>
+                <td>3</td>
+                <td>5</td>
+                <td>7</td>
+                <td>9</td>
+                <td>11</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>4º Nível</strong></td>
+                <td><strong>D</strong></td>
+                <td>3</td>
+                <td>5</td>
+                <td>7</td>
+                <td>9</td>
+                <td>11</td>
+              </tr>
+              <tr>
+                <td><strong>5º Nível</strong></td>
+                <td><strong>D</strong></td>
+                <td><strong>D</strong></td>
+                <td>3</td>
+                <td>5</td>
+                <td>7</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td><strong>6º+ Nível</strong></td>
+                <td><strong>D</strong></td>
+                <td><strong>D</strong></td>
+                <td><strong>D</strong></td>
+                <td>3</td>
+                <td>5</td>
+                <td>7</td>
+              </tr>
+            </tbody>
           </table>
         </div>
-      </section>
-    </div>
 
-    <!-- ======================================================================
-         ABA 5: MINHA FICHA OFICIAL OD2 (BLOCO DE NOTAS LOCAL DO JOGADOR)
-         ====================================================================== -->
-    <div id="panel-ficha" class="tab-panel">
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">📜 Minha Ficha de Personagem — Padrão Old Dragon 2</h2>
-            <p class="text-muted" style="font-size:0.78rem;">Salva automaticamente no seu navegador • Role seus dados físicos na mesa</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="exportSheetJsonBtn" class="btn btn-emerald btn-sm">⬇️ Exportar JSON</button>
-            <button type="button" id="importSheetJsonBtn" class="btn btn-sm">⬆️ Importar JSON</button>
-            <input type="file" id="importSheetFileInput" accept=".json,application/json" style="display:none;" />
-            <button type="button" id="copySheetBtn" class="btn btn-sm">📋 Copiar Resumo</button>
-            <button type="button" id="resetSheetBtn" class="btn btn-crimson btn-sm">🗑️ Limpar Ficha</button>
-          </div>
+        <h2>Regras de Conjuração &amp; Grimório Rápido (1º e 2º Círculos)</h2>
+        <div class="callout-box searchable">
+          <strong>Interrupção de Magia em Combate:</strong> O conjurador declara
+          que vai lançar magia no início da rodada. Se sofrer qualquer dano
+          <strong>antes</strong> de agir, a magia é perdida! Magos memorizam
+          pelo Grimório (1h); Clérigos oram; Sabedoria/Inteligência 13+ dão
+          espaços extras.
         </div>
 
-        <!-- 1. CABEÇALHO OFICIAL OD2 -->
-        <div class="info-box" style="margin-bottom: 14px;">
-          <h4>🏷️ 1. Cabeçalho do Personagem</h4>
-          <div class="grid-3" style="margin-bottom: 10px;">
-            <div class="sheet-field">
-              <label for="charName">Nome do Personagem</label>
-              <input type="text" id="charName" placeholder="Ex: Valen de Oakhaven" />
-            </div>
-            <div class="sheet-field">
-              <label for="charPlayer">Jogador</label>
-              <input type="text" id="charPlayer" placeholder="Seu nome na mesa" />
-            </div>
-            <div class="sheet-field">
-              <label for="charAlignment">Alinhamento</label>
-              <select id="charAlignment">
-                <option value="Ordem">Ordem</option>
-                <option value="Neutralidade">Neutralidade</option>
-                <option value="Caos">Caos</option>
-              </select>
-            </div>
-          </div>
+        <div class="grid-cards">
+          <article class="card searchable">
+            <h3>✨ Magias Divinas Principais (Clérigo / Druida)</h3>
+            <ul>
+              <li>
+                <strong>Curar Ferimentos Leves (1º):</strong> Restaura
+                <code>1d8 + 1</code> PV ao toque (reverso:
+                <em>Causar Ferimentos</em>).
+              </li>
+              <li>
+                <strong>Bênção (1º):</strong> Aliados em 15m recebem +1 em
+                ataques e moral por 6 turnos.
+              </li>
+              <li>
+                <strong>Proteção contra o Caos/Ordem (1º):</strong> +1 na CA e
+                JP contra criaturas do alinhamento oposto.
+              </li>
+              <li>
+                <strong>Detectar Magia / Veneno (1º):</strong> Revela auras
+                mágicas ou toxinas em 9m.
+              </li>
+              <li>
+                <strong>Imobilizar Pessoa (2º):</strong> Paralisa até 1d4
+                humanoides (JPS nega).
+              </li>
+              <li>
+                <strong>Silêncio 4,5m (2º):</strong> Impede qualquer som e
+                conjuração verbal na área.
+              </li>
+            </ul>
+          </article>
 
-          <div class="grid-3" style="margin-bottom: 10px;">
-            <div class="sheet-field">
-              <label for="charRace">Raça</label>
-              <input type="text" id="charRace" placeholder="Ex: Humano, Anão, Elfo, Halfling..." />
-            </div>
-            <div class="sheet-field">
-              <label for="charClass">Classe</label>
-              <input type="text" id="charClass" placeholder="Ex: Guerreiro, Clérigo, Ladrão, Mago" />
-            </div>
-            <div class="sheet-field">
-              <label for="charSpec">Especialização</label>
-              <input type="text" id="charSpec" placeholder="Ex: Paladino, Druida, Ranger, Ilusionista..." />
-            </div>
-          </div>
+          <article class="card searchable">
+            <h3>🔮 Magias Arcanas Principais (Mago)</h3>
+            <ul>
+              <li>
+                <strong>Mísseis Mágicos (1º):</strong> Dispara projéteis de
+                energia que acertam automaticamente (<code>1d4 + 1</code> de
+                dano cada; +1 míssil a cada 2 níveis).
+              </li>
+              <li>
+                <strong>Sono (1º):</strong> Faz dormir até 2d8 DV de criaturas
+                de até 4 DV em 9m (sem JP; Elfos imunes).
+              </li>
+              <li>
+                <strong>Armadura Arcana (1º):</strong> Concede CA base 14 (ou +2
+                na CA) por 1 hora/nível.
+              </li>
+              <li>
+                <strong>Enfeitiçar Pessoa (1º):</strong> Torna um humanoide
+                aliado amigável (JPS nega).
+              </li>
+              <li>
+                <strong>Invisibilidade (2º):</strong> Torna criatura/objeto
+                invisível até atacar ou conjurar.
+              </li>
+              <li>
+                <strong>Teia / Imagem Espelhada (2º):</strong> Prende inimigos
+                em teias pegajosas ou cria 1d4 duplicatas ilusórias do mago.
+              </li>
+            </ul>
+          </article>
 
-          <div class="grid-3">
-            <div class="sheet-field">
-              <label for="charLevel">Nível</label>
-              <input type="number" id="charLevel" value="1" min="1" max="20" />
-            </div>
-            <div class="sheet-field">
-              <label for="charXpCurr"><span class="sigla" data-tip="XP = Pontos de Experiência atuais">XP</span> Atual</label>
-              <input type="number" id="charXpCurr" value="0" min="0" />
-            </div>
-            <div class="sheet-field">
-              <label for="charXpNext">Próximo Nível (<span class="sigla" data-tip="XP = Pontos de Experiência necessários">XP</span>)</label>
-              <input type="number" id="charXpNext" value="2000" min="0" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. ATRIBUTOS (FOR, DES, CON, INT, SAB, CAR) + MODIFICADORES AUTOMÁTICOS -->
-        <div class="info-box" style="margin-bottom: 14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-            <h4 style="margin-bottom:0;">📊 2. Atributos &amp; Modificadores (Teste: role 1d20 &le; Valor)</h4>
-            <span class="text-muted" style="font-size:0.75rem;">Modificador calculado automaticamente (3=-3, 4-5=-2, 6-8=-1, 9-12=0, 13-15=+1, 16-17=+2, 18=+3, 19-20=+4)</span>
-          </div>
-
-          <div class="attr-card-grid">
-            <div class="attr-box">
-              <div class="attr-box-title"><span class="sigla" data-tip="FOR = Força (Corpo a Corpo e Carga)">FOR</span></div>
-              <input type="number" id="attrForScore" class="attr-score-input" value="14" min="1" max="25" />
-              <div id="attrForMod" class="attr-mod-pill attr-mod-pos">+1</div>
-            </div>
-            <div class="attr-box">
-              <div class="attr-box-title"><span class="sigla" data-tip="DES = Destreza (CA, BAD e Iniciativa)">DES</span></div>
-              <input type="number" id="attrDesScore" class="attr-score-input" value="12" min="1" max="25" />
-              <div id="attrDesMod" class="attr-mod-pill">0</div>
-            </div>
-            <div class="attr-box">
-              <div class="attr-box-title"><span class="sigla" data-tip="CON = Constituição (PV e JPC)">CON</span></div>
-              <input type="number" id="attrConScore" class="attr-score-input" value="13" min="1" max="25" />
-              <div id="attrConMod" class="attr-mod-pill attr-mod-pos">+1</div>
-            </div>
-            <div class="attr-box">
-              <div class="attr-box-title"><span class="sigla" data-tip="INT = Inteligência (Idiomas e Magias de Mago)">INT</span></div>
-              <input type="number" id="attrIntScore" class="attr-score-input" value="10" min="1" max="25" />
-              <div id="attrIntMod" class="attr-mod-pill">0</div>
-            </div>
-            <div class="attr-box">
-              <div class="attr-box-title"><span class="sigla" data-tip="SAB = Sabedoria (Magias de Clérigo e JPS)">SAB</span></div>
-              <input type="number" id="attrSabScore" class="attr-score-input" value="11" min="1" max="25" />
-              <div id="attrSabMod" class="attr-mod-pill">0</div>
-            </div>
-            <div class="attr-box">
-              <div class="attr-box-title"><span class="sigla" data-tip="CAR = Carisma (Reação e Seguidores)">CAR</span></div>
-              <input type="number" id="attrCarScore" class="attr-score-input" value="10" min="1" max="25" />
-              <div id="attrCarMod" class="attr-mod-pill">0</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. COMBATE, DEFESA & RESISTÊNCIAS -->
-        <div class="info-box" style="margin-bottom: 14px;">
-          <h4>⚔️ 3. Combate, Defesa (<span class="sigla" data-tip="CA = Classe de Armadura">CA</span>) &amp; Resistências (<span class="sigla" data-tip="JP = Jogada de Proteção">JP</span>)</h4>
-
-          <!-- PV Atual / Máximo -->
-          <div class="hp-tracker-box">
-            <div>
-              <strong style="color:#feb2b2; font-size:0.94rem;">❤️ Pontos de Vida (<span class="sigla" data-tip="PV = Pontos de Vida">PV</span>)</strong>
-              <div class="text-muted" style="font-size:0.75rem;"><span class="sigla" data-tip="DV = Dado de Vida da classe">DV</span>: <input type="text" id="charDv" value="1d10" style="width:62px; display:inline-block; padding:2px 6px; font-size:0.76rem; background:var(--bg-panel); border:1px solid var(--border-gold); color:var(--text-main); border-radius:4px;" /></div>
-            </div>
-            <div class="hp-inputs">
-              <button type="button" id="hpMinusBtn" class="btn btn-crimson btn-sm">-1 Dano</button>
-              <input type="number" id="charHpCurr" value="10" />
-              <span class="mono text-amber">/</span>
-              <input type="number" id="charHpMax" value="10" />
-              <button type="button" id="hpPlusBtn" class="btn btn-emerald btn-sm">+1 Cura</button>
-            </div>
-          </div>
-
-          <!-- Composição da CA -->
-          <div style="margin-bottom: 12px;">
-            <span class="text-muted" style="font-size:0.76rem; font-weight:700; text-transform:uppercase;">Classe de Armadura (<span class="sigla" data-tip="CA = Classe de Armadura">CA</span>) — Cálculo Detalhado</span>
-            <div class="ca-breakdown-grid">
-              <div class="stat-box">
-                <label for="caTotal"><span class="sigla" data-tip="CA = Classe de Armadura Total">CA</span> Total</label>
-                <input type="number" id="caTotal" value="14" readonly title="Calculado automaticamente: Base + Armadura + Escudo + Mod. DES + Outros" />
-              </div>
-              <div class="stat-box">
-                <label for="caBase">Base</label>
-                <input type="number" id="caBase" value="10" />
-              </div>
-              <div class="stat-box">
-                <label for="caArmor">Armadura</label>
-                <input type="number" id="caArmor" value="4" />
-              </div>
-              <div class="stat-box">
-                <label for="caShield">Escudo</label>
-                <input type="number" id="caShield" value="0" />
-              </div>
-              <div class="stat-box">
-                <label for="caDesMod">Mod. <span class="sigla" data-tip="DES = Destreza">DES</span></label>
-                <input type="number" id="caDesMod" value="0" readonly title="Sincronizado automaticamente com o modificador de DES" />
-              </div>
-              <div class="stat-box">
-                <label for="caOther">Outros</label>
-                <input type="number" id="caOther" value="0" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Jogadas de Proteção + Ataques + Movimento/Carga -->
-          <div class="grid-3">
-            <div class="stat-box">
-              <label for="jpJpd"><span class="sigla" data-tip="JPD = Jogada de Proteção de Destreza (1d20 ≤ Valor)">JPD</span> (Destreza)</label>
-              <input type="number" id="jpJpd" value="5" />
-            </div>
-            <div class="stat-box">
-              <label for="jpJpc"><span class="sigla" data-tip="JPC = Jogada de Proteção de Constituição (1d20 ≤ Valor)">JPC</span> (Constituição)</label>
-              <input type="number" id="jpJpc" value="6" />
-            </div>
-            <div class="stat-box">
-              <label for="jpJps"><span class="sigla" data-tip="JPS = Jogada de Proteção de Sabedoria (1d20 ≤ Valor)">JPS</span> (Sabedoria)</label>
-              <input type="number" id="jpJps" value="5" />
-            </div>
-          </div>
-
-          <div class="grid-4" style="margin-top: 10px;">
-            <div class="stat-box">
-              <label for="statBa"><span class="sigla" data-tip="BA = Bônus de Ataque Base">BA</span></label>
-              <input type="text" id="statBa" value="+1" />
-            </div>
-            <div class="stat-box">
-              <label for="statBac"><span class="sigla" data-tip="BAC = Bônus de Ataque Corpo a Corpo">BAC</span></label>
-              <input type="text" id="statBac" value="+2" />
-            </div>
-            <div class="stat-box">
-              <label for="statBad"><span class="sigla" data-tip="BAD = Bônus de Ataque à Distância">BAD</span></label>
-              <input type="text" id="statBad" value="+1" />
-            </div>
-            <div class="stat-box">
-              <label for="statMv"><span class="sigla" data-tip="MV = Movimento em metros por rodada">MV</span> &amp; Carga</label>
-              <input type="text" id="statMv" value="9m • Leve" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. HABILIDADES, TALENTOS DE LADRÃO & CARACTERÍSTICAS -->
-        <div class="info-box" style="margin-bottom: 14px;">
-          <h4>🛡️ 4. Habilidades de Raça/Classe, Talentos de Ladrão (1d6) &amp; Idiomas</h4>
-
-          <div class="grid-2" style="margin-bottom: 10px;">
-            <div class="sheet-field">
-              <label for="charAbilities">Habilidades de Raça, Classe &amp; Especialização</label>
-              <textarea id="charAbilities" rows="4" placeholder="Ex: Maestria em Arma (Espada Longa), Aparar, Versatilidade Humana..."></textarea>
-            </div>
-            <div class="sheet-field">
-              <label for="charLanguagesBio">Idiomas, Aparência &amp; Histórico</label>
-              <textarea id="charLanguagesBio" rows="4" placeholder="Ex: Idiomas: Comum, Élfico. Cicatriz no queixo, capa escura..."></textarea>
-            </div>
-          </div>
-
-          <div>
-            <span class="text-muted" style="font-size:0.75rem; font-weight:700; text-transform:uppercase;">
-              Talentos de Ladrão (em 1d6 — quando aplicável à classe/especialização)
-            </span>
-            <div class="thief-grid">
-              <div class="stat-box">
-                <label for="thiefLock">Arrombar Portas</label>
-                <input type="text" id="thiefLock" value="1-2" />
-              </div>
-              <div class="stat-box">
-                <label for="thiefTraps">Armadilhas</label>
-                <input type="text" id="thiefTraps" value="1-2" />
-              </div>
-              <div class="stat-box">
-                <label for="thiefStealth">Furtividade</label>
-                <input type="text" id="thiefStealth" value="1-2" />
-              </div>
-              <div class="stat-box">
-                <label for="thiefPickpocket">Punga</label>
-                <input type="text" id="thiefPickpocket" value="1-2" />
-              </div>
-              <div class="stat-box">
-                <label for="thiefClimb">Escalar</label>
-                <input type="text" id="thiefClimb" value="1-3" />
-              </div>
-              <div class="stat-box">
-                <label for="thiefHear">Ouvir Ruídos</label>
-                <input type="text" id="thiefHear" value="1-2" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5 & 6. EQUIPAMENTO, MOEDAS (PO/PE/PL/PC) & MAGIAS MEMORIZADAS -->
-        <div class="grid-2">
-          <div class="info-box">
-            <h4>🎒 5. Equipamento, Peso de Carga &amp; Moedas</h4>
-            <div class="grid-4" style="margin-bottom: 10px;">
-              <div class="stat-box"><label for="coinPo"><span class="sigla" data-tip="PO = Peças de Ouro">PO</span></label><input type="number" id="coinPo" value="15" min="0" /></div>
-              <div class="stat-box"><label for="coinPe"><span class="sigla" data-tip="PE = Peças de Electro">PE</span></label><input type="number" id="coinPe" value="0" min="0" /></div>
-              <div class="stat-box"><label for="coinPl"><span class="sigla" data-tip="PL = Peças de Prata (PP/PL)">PL</span></label><input type="number" id="coinPl" value="0" min="0" /></div>
-              <div class="stat-box"><label for="coinPc"><span class="sigla" data-tip="PC = Peças de Cobre">PC</span></label><input type="number" id="coinPc" value="0" min="0" /></div>
-            </div>
-            <div class="grid-4" style="margin-bottom: 10px;">
-              <div class="stat-box">
-                <label for="loadCurrent">Carga Atual (kg)</label>
-                <input type="number" id="loadCurrent" value="18" min="0" step="0.5" />
-              </div>
-              <div class="stat-box">
-                <label for="loadLightMax">Leve (kg)</label>
-                <input type="number" id="loadLightMax" value="20" readonly title="Calculado automaticamente pela FOR" />
-              </div>
-              <div class="stat-box">
-                <label for="loadHeavyMax">Pesada (kg)</label>
-                <input type="number" id="loadHeavyMax" value="40" readonly title="Calculado automaticamente pela FOR" />
-              </div>
-              <div class="stat-box">
-                <label for="loadMaxLimit">Máxima (kg)</label>
-                <input type="number" id="loadMaxLimit" value="60" readonly title="Calculado automaticamente pela FOR" />
-              </div>
-            </div>
-            <div id="loadStatusBanner" class="text-emerald" style="font-size:0.78rem; font-weight:700; margin-bottom:8px;">
-              ✅ Carga Leve: Movimento normal sem penalidade.
-            </div>
-            <div class="sheet-field">
-              <label for="charGearNotes">Armas, Armaduras (com peso em kg), Mochila &amp; Tesouros</label>
-              <textarea id="charGearNotes" rows="5" placeholder="Ex: Espada Longa (2 kg, 1d8+1), Brunea (15 kg, +4 CA), Mochila (1 kg)..."></textarea>
-            </div>
-          </div>
-
-          <div class="info-box">
-            <h4>✨ 6. Magias Memorizadas do Dia</h4>
-            <p class="text-muted" style="font-size:0.76rem; margin-bottom:8px;">
-              Registre as magias preparadas por círculo e marque quando forem lançadas na sessão.
-            </p>
-            <form id="addPreparedSpellForm" style="display:flex; gap:6px; flex-wrap:wrap;">
-              <select
-                id="preparedSpellCircleSelect"
-                aria-label="Círculo da magia memorizada"
-                style="background:var(--bg-card); border:1px solid var(--border-gold); color:var(--accent-amber); padding:7px 8px; border-radius:7px; font-size:0.82rem; font-weight:700;"
-              >
-                <option value="1º">1º Círculo</option>
-                <option value="2º">2º Círculo</option>
-                <option value="3º">3º Círculo</option>
-                <option value="4º">4º Círculo</option>
-                <option value="5º">5º Círculo</option>
-                <option value="6º+">6º+ Círculo</option>
-              </select>
-              <input
-                type="text"
-                id="preparedSpellInput"
-                placeholder="Ex: Mísseis Mágicos, Curar Ferimentos Leves..."
-                style="flex:1; min-width:160px; background:var(--bg-card); border:1px solid var(--border-gold); color:var(--text-main); padding:7px 10px; border-radius:7px; font-size:0.84rem;"
-                required
-              />
-              <button type="submit" class="btn btn-primary btn-sm">+ Memorizar</button>
-            </form>
-            <div id="preparedSpellsList" class="prepared-spells-list"></div>
-          </div>
+          <article class="card searchable">
+            <h3>🎭 Especialistas: Ilusionista &amp; Necromante (LB2)</h3>
+            <ul>
+              <li>
+                <strong>Ilusão Menor / Som Fantasma (Ilusionista 1º):</strong>
+                Cria imagens visuais ou sons convincentes para enganar guardas
+                (JPS ao interagir).
+              </li>
+              <li>
+                <strong
+                  >Raio do Enfraquecimento / Toque Macabro (Necromante
+                  1º):</strong
+                >
+                Drena força física do alvo (-2 ataques/dano) ou causa dano
+                necrótico ao toque.
+              </li>
+              <li>
+                <strong>Comandar Mortos-Vivos (Necromante 2º):</strong> Assume
+                controle temporário sobre esqueletos e zumbis sem mente.
+              </li>
+            </ul>
+          </article>
         </div>
       </section>
-    </div>
+    </main>
 
-  </main>
+    <footer>
+      <p>
+        Old Dragon 2ª Edição — Guia Definitivo &amp; Planilha Interativa (LB1 +
+        LB2)
+      </p>
+    </footer>
 
-  <!-- ========================================================================
-       MODAL DE LEGENDA RÁPIDA DE SIGLAS
-       ======================================================================== -->
-  <div id="legendModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h2 id="modalTitle" style="font-family: Georgia, serif; color: var(--accent-amber); font-size: 1.15rem;">
-            📖 Legenda Rápida das Siglas — Old Dragon 2
-          </h2>
-          <p style="font-size: 0.78rem; color: var(--text-muted);">Significado completo de cada abreviação da sua ficha e das regras.</p>
-        </div>
-        <button type="button" id="closeLegendModalBtn" class="btn btn-crimson btn-sm">Fechar ✕</button>
-      </div>
-      <div class="modal-search-bar">
-        <input type="text" id="modalAcronymSearch" placeholder="Filtrar sigla (ex: JPC, BAC, CA, PO, DV)..." />
-      </div>
-      <div class="modal-body" id="modalLegendGrid"></div>
-    </div>
-  </div>
-
-  <!-- Notificação Toast -->
-  <div id="toastBox" class="toast" role="status">
-    <span id="toastText"></span>
-    <button type="button" id="closeToastBtn" class="btn btn-sm">OK</button>
-  </div>
-
-  <footer>
-    Guia Rápido do Jogador • <strong>Old Dragon 2ª Edição</strong> • Role seus dados físicos na mesa e consulte este painel a qualquer momento!
-  </footer>
-
-
-  <script src="js/main.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
