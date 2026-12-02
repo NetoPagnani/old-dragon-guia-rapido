@@ -438,6 +438,69 @@ footer {
   display: none !important;
 }
 
+/* CONTROLES E CARDS DO GRIMÓRIO COMPLETO */
+.mini-table th,
+.mini-table td {
+  padding: 0.35rem 0.45rem;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.grimoire-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+  align-items: end;
+  background-color: var(--bg-surface);
+  border: 1px solid #4a3d2f;
+  border-left: 4px solid var(--border-gold);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filter-group label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.grimoire-counter {
+  font-weight: 700;
+  color: #f6d38b;
+  font-size: 0.9rem;
+  text-align: right;
+  padding-bottom: 0.45rem;
+}
+
+.spell-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  background-color: #211c17;
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+}
+
+.spell-desc {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.badge.arcana { background-color: #2b6cb0; }
+.badge.divina { background-color: #b7791f; }
+.badge.ilusionista { background-color: #805ad5; }
+.badge.necromante { background-color: #742a2a; }
+
 @media print {
   .top-bar, .sheet-actions, footer {
     display: none !important;
